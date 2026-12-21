@@ -13,11 +13,12 @@
       saved: 'Kept', lede: 'Draw a card. Ask the question. Let the author answer.',
       pass: 'Skip', keep: 'Keep',
       made: 'Made in Gothenburg with love by', more: 'also',
-      aboutTitle: 'Questions for design critique',
-      aboutLead: 'A deck of ' + CARDS.length + " open questions. Use it on your own work, a teammate's, or something an AI made.",
-      step1: 'Tap the deck. A random question turns over.',
-      step2: 'Read it aloud. The person who made the design answers.',
-      step3: 'Keep the questions worth asking again, skip the rest. Copy the kept ones as notes or as an AI prompt.',
+      aboutTitle: 'Nobody asked why.',
+      s1: 'A design gets shown. Someone says "looks good". Someone wants the logo bigger. Twenty minutes later nothing has been questioned, and it ships.',
+      s2: 'With AI it goes faster. A model hands you a finished-looking screen in a minute. It looks done, so nobody asks why it is the way it is.',
+      s3: 'This deck asks. ' + CARDS.length + ' open questions, one at a time. The question comes from the card, not from you, so nobody takes it personally.',
+      s4: 'For designers checking their own work. For developers and product people who have to judge a design. For anyone about to ship something a model made.',
+      s5: 'Tap the deck. Read the question aloud. Whoever made the design answers. Keep the questions that hit, skip the rest.',
       deckTitle: 'Where is the work?',
       credit: 'Free and open source. Inspired by Design Critique Cards by David de Léon.',
       keptTitle: 'Kept questions',
@@ -38,11 +39,12 @@
       saved: 'Behållna', lede: 'Dra ett kort. Ställ frågan. Låt den som gjort designen svara.',
       pass: 'Skippa', keep: 'Behåll',
       made: 'Gjord i Göteborg med kärlek av', more: 'även',
-      aboutTitle: 'Frågor för designkritik',
-      aboutLead: 'En kortlek med ' + CARDS.length + ' öppna frågor. Använd den på ditt eget arbete, en kollegas eller något en AI har gjort.',
-      step1: 'Tryck på kortleken. En slumpad fråga vänds upp.',
-      step2: 'Läs den högt. Den som gjort designen svarar.',
-      step3: 'Behåll frågorna som gav något, skippa resten. Kopiera de behållna som anteckningar eller som AI-prompt.',
+      aboutTitle: 'Ingen frågade varför.',
+      s1: 'En design visas upp. Någon säger "ser bra ut". Någon vill ha större logga. Tjugo minuter senare har ingen ifrågasatt något, och den går live.',
+      s2: 'Med AI går det fortare. En modell ger dig en skärm som ser färdig ut på en minut. Den ser klar ut, så ingen frågar varför den ser ut som den gör.',
+      s3: 'Den här kortleken frågar. ' + CARDS.length + ' öppna frågor, en i taget. Frågan kommer från kortet, inte från dig, så ingen tar det personligt.',
+      s4: 'För designers som granskar sitt eget arbete. För utvecklare och produktfolk som ska bedöma en design. För alla som ska släppa något en modell har gjort.',
+      s5: 'Tryck på kortleken. Läs frågan högt. Den som gjort designen svarar. Behåll frågorna som träffar, skippa resten.',
       deckTitle: 'Var är arbetet?',
       credit: 'Gratis och öppen källkod. Inspirerad av Design Critique Cards av David de Léon.',
       keptTitle: 'Behållna frågor',
@@ -128,8 +130,7 @@
   // ---------- rendering ----------
   function backHTML() {
     return '<span class="back"><span class="back-frame">' +
-      '<svg aria-hidden="true" width="84" height="84" viewBox="0 0 84 84" fill="none" stroke="#FFF8EE" stroke-width="1.5" stroke-linejoin="round">' +
-      '<path d="M42 4l38 38-38 38L4 42z"/><path d="M42 16l26 26-26 26-26-26z"/><path d="M42 30l12 12-12 12-12-12z" fill="#FFF8EE"/></svg>' +
+      '<svg class="back-mark" aria-hidden="true" width="96" height="96" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.4"></circle><rect x="15" y="12" width="16" height="24" rx="3" transform="rotate(-16 24 24)" fill="none" stroke="currentColor" stroke-width="1.4"></rect><rect x="18" y="12" width="16" height="24" rx="3" transform="rotate(10 24 24)" fill="currentColor"></rect></svg>' +
       '<span class="back-word">CRITIQUE</span><span class="back-sub">' + CARDS.length + ' ' + t('backSub') + '</span></span></span>';
   }
   function renderBacks() {
