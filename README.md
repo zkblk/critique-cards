@@ -1,4 +1,6 @@
-# Critique Cards
+# Syna
+
+Critique cards. Formerly Critique Cards. *Syna* is Swedish for inspecting something closely, and for calling a hand in poker.
 
 96 questions to ask before you accept a design. Yours, a teammate's or an AI's.
 

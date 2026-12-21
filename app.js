@@ -1,4 +1,4 @@
-// Critique Cards. Plain JavaScript, no dependencies.
+// Syna, critique cards. Plain JavaScript, no dependencies.
 (function () {
   'use strict';
 
@@ -15,6 +15,7 @@
       made: 'Made in Gothenburg with love by', more: 'also',
       aboutTitle: 'Nobody asked why.',
       s1: 'A design gets shown. Someone says “looks good”. Someone wants the logo bigger. Twenty minutes later nothing has been questioned, and it ships.',
+      nameNote: 'Syna is Swedish for inspecting something closely. In poker it means calling: show me your cards.',
       qmark: '“', whyLabel: 'Why I made this', originLabel: 'Where the cards come from',
       me1: 'I am Alexander, a designer in Gothenburg. I know that meeting.',
       o1: 'The idea is old. Critique by questions comes from the art school studio: you show the work, others ask. Card decks for creative work have been around since the 1970s.',
@@ -46,6 +47,7 @@
       made: 'Gjord i Göteborg med kärlek av', more: 'även',
       aboutTitle: 'Ingen frågade varför.',
       s1: 'En design visas upp. Någon säger ”ser bra ut”. Någon vill ha större logga. Tjugo minuter senare har ingen ifrågasatt något, och den går live.',
+      nameNote: 'Att syna är att granska noga. I poker betyder det att be motståndaren visa korten.',
       qmark: '”', whyLabel: 'Varför jag gjorde den', originLabel: 'Var korten kommer ifrån',
       me1: 'Jag heter Alexander och är designer i Göteborg. Jag känner igen det där mötet.',
       o1: 'Idén är gammal. Kritik genom frågor kommer från konstskolornas ateljéer: du visar arbetet, andra frågar. Kortlekar för kreativt arbete har funnits sedan 1970-talet.',
@@ -140,8 +142,8 @@
   // ---------- rendering ----------
   function backHTML() {
     return '<span class="back"><span class="back-frame">' +
-      '<svg class="back-mark" aria-hidden="true" width="96" height="96" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.4"></circle><rect x="15" y="12" width="16" height="24" rx="3" transform="rotate(-16 24 24)" fill="none" stroke="currentColor" stroke-width="1.4"></rect><rect x="18" y="12" width="16" height="24" rx="3" transform="rotate(10 24 24)" fill="currentColor"></rect></svg>' +
-      '<span class="back-word">CRITIQUE</span><span class="back-sub">' + CARDS.length + ' ' + t('backSub') + '</span></span></span>';
+      '<svg class="back-mark" aria-hidden="true" width="132" height="80" viewBox="76 86 104 84"><path fill="currentColor" fill-rule="evenodd" d="M82 128a60 60 0 0 1 92 0a60 60 0 0 1-92 0ZM128 111a17 17 0 1 0 0 34a17 17 0 0 0 0-34Z"/></svg>' +
+      '<span class="back-word">SYNA</span><span class="back-sub">' + CARDS.length + ' ' + t('backSub') + '</span></span></span>';
   }
   function renderBacks() {
     var back = backHTML();
