@@ -94,6 +94,7 @@
     var p = PALETTES[Math.floor(Math.random() * PALETTES.length)];
     document.body.style.backgroundColor = p[3];
     document.body.style.backgroundImage =
+      'linear-gradient(to top, rgba(40, 24, 58, .26) 0%, rgba(40, 24, 58, .1) 28%, rgba(40, 24, 58, 0) 52%), ' +
       'radial-gradient(75% 55% at 8% 96%, ' + p[0] + ' 0%, transparent 70%), ' +
       'radial-gradient(70% 50% at 96% 8%, ' + p[1] + ' 0%, transparent 72%), ' +
       'radial-gradient(60% 45% at 72% 62%, ' + p[2] + ' 0%, transparent 70%)';
