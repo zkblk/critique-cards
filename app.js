@@ -303,7 +303,7 @@
       var home = scaler.getBoundingClientRect();
       var dx = slot.left + slot.width / 2 - (home.left + home.width / 2) + j.ox;
       var dy = slot.top + slot.height / 2 - (home.top + home.height / 2) + j.oy;
-      setPose(dx, 0, 0, dy, (kind === 'keep' ? 7 : -7) + Number(j.r), 0.62);
+      setPose(dx, 0, 0, dy, (kind === 'keep' ? 12 : -12) + Number(j.r), 1);
       if (kind === 'pass') card.classList.remove('is-open');
     } else if (kind === 'keep') {
       setPose(560, 0, 0, -20);
@@ -455,16 +455,18 @@
 
   // ---------- fit the card to the screen ----------
   function fit() {
-    var w = Math.min(window.innerWidth, 520) - 56;
+    var wide = window.innerWidth >= 1100;
+    // on wide screens three equal cards share the table: skipped, deck, kept
+    var w = wide ? (window.innerWidth * 0.8 - 2 * Math.min(150, Math.max(48, window.innerWidth * 0.07))) / 3 : Math.min(window.innerWidth, 520) - 56;
     var used = 0;
     ['.top', '.actions', '.foot'].forEach(function (s) {
       var el = document.querySelector(s);
       if (el) used += el.getBoundingClientRect().height;
     });
-    var h = window.innerHeight - used - 130;
+    var h = window.innerHeight - used - (wide ? 170 : 130);
     var k = Math.max(0.72, Math.min(1.1, w / 322, h / 536));
     table.style.setProperty('--k', k.toFixed(3));
-    table.style.setProperty('--pk', (k * 0.62).toFixed(3));
+    table.style.setProperty('--pk', k.toFixed(3));
   }
   window.addEventListener('resize', fit);
 

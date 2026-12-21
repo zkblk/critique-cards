@@ -61,7 +61,8 @@ a:hover { color: #4A2F63; }
 }
 
 .top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.top h1 { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--serif); font-stretch: 87.5%; font-weight: 400; font-size: 24px; letter-spacing: -.01em; }
+.mark { flex: none; display: block; }
+.top h1 { display: flex; align-items: center; gap: 10px; margin: 0; line-height: 1; font-family: var(--serif); font-stretch: 87.5%; font-weight: 400; font-size: 24px; letter-spacing: -.01em; }
 .top-actions { display: flex; gap: 8px; }
 .pill-round { width: 44px; padding: 0 !important; font-size: 16px !important; }
 .pill { height: 44px; padding: 0 14px; border: 1.5px solid var(--ink); border-radius: 22px; font-size: 13px; font-weight: 600; }
@@ -76,23 +77,23 @@ a:hover { color: #4A2F63; }
 .deck-name { font-size: 15px; font-weight: 600; }
 .deck-note { font-size: 13px; }
 
-.table { position: relative; flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; gap: 72px; padding: 18px 0 10px; }
+.table { position: relative; flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; gap: clamp(48px, 7vw, 150px); padding: 18px 0 10px; }
 
 /* the big word that appears over the side you are dragging towards */
-.word { display: none; position: absolute; top: 4%; z-index: 3; white-space: nowrap; pointer-events: none; font-family: var(--serif); font-stretch: 87.5%; font-size: 84px; line-height: 1; letter-spacing: -.02em; }
-.word-pass { right: calc(50% + 161px * var(--k, 1) + 48px); transform: rotate(-6deg); opacity: var(--pass, 0); }
-.word-keep { left: calc(50% + 161px * var(--k, 1) + 48px); transform: rotate(6deg); opacity: var(--keep, 0); }
+.word { display: none; position: absolute; top: 0; z-index: 3; white-space: nowrap; pointer-events: none; font-family: var(--serif); font-stretch: 87.5%; font-size: 84px; line-height: 1; letter-spacing: -.02em; }
+.word-pass { right: calc(50% + 161px * var(--k, 1) + 60px); transform: rotate(-8deg); opacity: var(--pass, 0); }
+.word-keep { left: calc(50% + 161px * var(--k, 1) + 60px); transform: rotate(8deg); opacity: var(--keep, 0); }
 
 /* the two piles beside the deck: skipped cards face down on the left, kept cards face up on the right */
-.slot { display: none; position: relative; flex: none; width: calc(322px * var(--pk, .62)); height: calc(536px * var(--pk, .62)); border-radius: calc(26px * var(--pk, .62)); }
-.slot-pass { transform: translateY(34px) rotate(-7deg); }
-.slot-keep { transform: translateY(34px) rotate(7deg); }
+.slot { display: none; position: relative; flex: none; width: calc(322px * var(--pk, 1)); height: calc(536px * var(--pk, 1)); border-radius: calc(26px * var(--pk, 1)); }
+.slot-pass { transform: translateY(44px) rotate(-12deg); }
+.slot-keep { transform: translateY(44px) rotate(12deg); }
 .slot::before { content: ''; position: absolute; inset: 0; border: 1.5px dashed rgba(23, 17, 31, .45); border-radius: inherit; }
 .slot.has-cards::before { border-color: transparent; }
 .slot-mark { position: absolute; left: 50%; top: 50%; margin: -14px 0 0 -14px; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .slot.has-cards .slot-mark { display: none; }
 .slot-pile { position: absolute; inset: 0; display: block; }
-.pcard { position: absolute; display: block; width: 322px; height: 536px; left: calc((322px * var(--pk, .62) - 322px) / 2); top: calc((536px * var(--pk, .62) - 536px) / 2); border-radius: 26px; transform: translate(var(--ox, 0px), var(--oy, 0px)) scale(var(--pk, .62)) rotate(var(--r, 0deg)); box-shadow: 0 14px 26px -8px rgba(40, 20, 60, .45); }
+.pcard { position: absolute; display: block; width: 322px; height: 536px; left: calc((322px * var(--pk, 1) - 322px) / 2); top: calc((536px * var(--pk, 1) - 536px) / 2); border-radius: 26px; transform: translate(var(--ox, 0px), var(--oy, 0px)) scale(var(--pk, 1)) rotate(var(--r, 0deg)); box-shadow: 0 14px 26px -8px rgba(40, 20, 60, .45); }
 
 .scaler { position: relative; width: calc(322px * var(--k)); height: calc(536px * var(--k)); }
 .scaler > * { position: absolute; left: 0; top: 0; width: 322px; height: 536px; transform-origin: 0 0; }
@@ -237,8 +238,8 @@ a:hover { color: #4A2F63; }
   .sheet { margin: auto; border-radius: 28px; }
   .top { max-width: 480px; }
 }
-@media (min-width: 960px) {
-  .app { max-width: 1180px; }
+@media (min-width: 1100px) {
+  .app { max-width: 1680px; }
   .slot, .word { display: block; }
   .kept-mini { display: none; }
   .stamp { display: none; }
