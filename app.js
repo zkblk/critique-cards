@@ -333,7 +333,7 @@
         state.open = true; renderOpen();
         state.busy = false;
       }, 60);
-    }, piles ? 480 : 320);
+    }, piles ? 380 : 270);
   }
 
   var table = $('table');
@@ -364,7 +364,7 @@
     rect = card.getBoundingClientRect();
     moved = false;
     if (!state.open || state.busy) return;
-    drag = { x: e.clientX, dx: 0 };
+    drag = { x: e.clientX, dx: 0, t: e.timeStamp };
     try { card.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
     card.classList.add('is-drag');
     setPose(0, 0, 0);
@@ -387,13 +387,16 @@
     }
   });
 
-  function release() {
+  // A short fast flick counts as much as a long slow drag.
+  function release(e) {
     if (!drag) return;
     var dx = drag.dx;
+    var dt = Math.max(1, (e && e.timeStamp ? e.timeStamp : 0) - drag.t);
+    var flick = Math.abs(dx) > 36 && Math.abs(dx) / dt > 0.5;
     drag = null;
     card.classList.remove('is-drag');
-    if (dx > 90) decide('keep');
-    else if (dx < -90) decide('pass');
+    if (dx > 90 || (flick && dx > 0)) decide('keep');
+    else if (dx < -90 || (flick && dx < 0)) decide('pass');
     else { setPose(0, 0, 0); setStamp(0); }
   }
   card.addEventListener('pointerup', release);
