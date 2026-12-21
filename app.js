@@ -23,7 +23,7 @@
       credit: 'Free and open source. Inspired by Design Critique Cards by David de Léon.',
       keptTitle: 'Kept questions',
       keptEmpty: 'Nothing kept yet. Keep a question and it will wait for you here.',
-      copyList: 'Copy list', copyPrompt: 'Copy as AI prompt', clear: 'Clear', close: 'Close',
+      copyList: 'Copy list', copyPrompt: 'Copy for AI', clear: 'Clear', close: 'Close', copied: 'Copied',
       questions: 'questions', backSub: 'QUESTIONS',
       turn: 'Turn over a card', cardOpen: 'Swipe right to keep, left to skip.',
       aboutLabel: 'About', langLabel: 'Byt till svenska', langCode: 'SV',
@@ -49,7 +49,7 @@
       credit: 'Gratis och öppen källkod. Inspirerad av Design Critique Cards av David de Léon.',
       keptTitle: 'Behållna frågor',
       keptEmpty: 'Inget behållet än. Behåll en fråga så väntar den här.',
-      copyList: 'Kopiera lista', copyPrompt: 'Kopiera som AI-prompt', clear: 'Rensa', close: 'Stäng',
+      copyList: 'Kopiera lista', copyPrompt: 'Kopiera för AI', clear: 'Rensa', close: 'Stäng', copied: 'Kopierat',
       questions: 'frågor', backSub: 'FRÅGOR',
       turn: 'Vänd upp ett kort', cardOpen: 'Svep höger för att behålla, vänster för att skippa.',
       aboutLabel: 'Om', langLabel: 'Switch to English', langCode: 'EN',
@@ -244,7 +244,6 @@
     $('keptMini').hidden = !has;
     $('keptEmpty').hidden = has;
     $('keptActions').hidden = !has;
-    $('clearKept').hidden = !has;
     $('copyNote').textContent = '';
   }
 
@@ -440,17 +439,23 @@
   function keptLines() {
     return state.kept.map(function (i, n) { return (n + 1) + '. ' + q(i); }).join('\n');
   }
-  function copy(text, done) {
+  // The button itself confirms the copy, so nothing below it jumps.
+  function copy(btn, key, text, done) {
     var note = $('copyNote');
+    var ok = function () {
+      note.textContent = done;
+      btn.textContent = t('copied');
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function () { btn.textContent = t(key); }, 1800);
+    };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { note.textContent = done; },
-        function () { note.textContent = t('copyFail'); });
+      navigator.clipboard.writeText(text).then(ok, function () { note.textContent = t('copyFail'); btn.textContent = t(key); });
     } else {
       note.textContent = t('copyFail');
     }
   }
-  $('copyList').addEventListener('click', function () { copy(t('listHead') + '\n\n' + keptLines(), t('copiedList')); });
-  $('copyPrompt').addEventListener('click', function () { copy(t('prompt') + '\n\n' + keptLines(), t('copiedPrompt')); });
+  $('copyList').addEventListener('click', function () { copy(this, 'copyList', t('listHead') + '\n\n' + keptLines(), t('copiedList')); });
+  $('copyPrompt').addEventListener('click', function () { copy(this, 'copyPrompt', t('prompt') + '\n\n' + keptLines(), t('copiedPrompt')); });
   $('clearKept').addEventListener('click', function () { state.kept = []; save(); renderKept(); });
 
   // ---------- fit the card to the screen ----------
