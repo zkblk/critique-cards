@@ -1,6 +1,6 @@
 # Critique Cards
 
-88 questions to ask before you accept a design. Yours, a teammate's or an AI's.
+96 questions to ask before you accept a design. Yours, a teammate's or an AI's.
 
 A small, free web app: a deck of open questions for design critique. Draw a card, read it aloud, let the author answer. Keep the questions that opened something up and take them with you as notes, or as a prompt for your AI assistant.
 
@@ -15,22 +15,22 @@ A small, free web app: a deck of open questions for design critique. Draw a card
 | Stage | The work looks like | Suits in the deck |
 | --- | --- | --- |
 | Framing | A brief, no design yet | Purpose, People, Evidence, Reflection |
-| Exploring | Sketches, concepts, first AI drafts | Purpose, People, Landscape, Clarity, Emotion, Reflection, AI |
-| Refining | Detailed design or a prototype | Evidence, Clarity, Behaviour, Emotion, Time, Responsibility, Reflection, AI |
+| Exploring | Sketches, concepts, first AI drafts | Purpose, People, Landscape, Clarity, Emotion, Reflection, Vibe |
+| Refining | Detailed design or a prototype | Evidence, Clarity, Behaviour, Emotion, Time, Responsibility, Reflection, AI, Vibe |
 | Shipping | Before handoff or release, and after | Evidence, Behaviour, Time, Responsibility, Reflection, AI |
 
 ## How to play
 
 1. Tap the deck. A random question turns over.
 2. Read it aloud. The person who made the design answers. Two minutes per card is plenty.
-3. Keep or pass. Swipe right to keep and left to pass, use the buttons, or the arrow keys. A passed card drops back into the deck. Kept cards stay open beside the deck on wide screens.
+3. Keep or skip. Swipe right to keep and left to skip, use the two buttons, or the arrow keys. On wide screens the cards stay on the table: skipped ones face down on the left, kept ones face up on the right.
 4. Open Kept. Copy the list, or copy it as an AI prompt.
 
-The stage filter lives under the question mark. The interface and all questions are in English and Swedish.
+Under the deck you can narrow it to the stage the work is in. The interface and all questions are in English and Swedish.
 
 ## The deck
 
-11 suits, 8 questions each. The full list is in [docs/questions.md](docs/questions.md), in Swedish in [docs/questions.sv.md](docs/questions.sv.md). The data lives in `cards.js`.
+12 suits, 8 questions each. The full list is in [docs/questions.md](docs/questions.md), in Swedish in [docs/questions.sv.md](docs/questions.sv.md). The data lives in `cards.js`.
 
 ## Run it locally
 

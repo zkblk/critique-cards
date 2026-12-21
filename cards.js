@@ -1,5 +1,5 @@
 // Critique Cards: the deck, in English and Swedish.
-// 11 suits, 8 questions each. All questions are original to this project.
+// 12 suits, 8 questions each. All questions are original to this project.
 // Stages say when a suit is most useful: frame, explore, refine, ship.
 
 const STAGES = [
@@ -53,8 +53,12 @@ const SUITS = [
     icon: "M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" },
   { roman: "XI", name: { en: "AI", sv: "AI" },
     keys: { en: ["Model","Judgement","Control","Limits"], sv: ["Modell","Omdöme","Kontroll","Gränser"] },
-    stages: ["explore","refine","ship"], pal: 0,
-    icon: "M8 8h8v8H8zM12 3v5M12 16v5M3 12h5M16 12h5M5.5 5.5L8 8M16 16l2.5 2.5M18.5 5.5L16 8M8 16l-2.5 2.5" }
+    stages: ["refine","ship"], pal: 0,
+    icon: "M8 8h8v8H8zM12 3v5M12 16v5M3 12h5M16 12h5M5.5 5.5L8 8M16 16l2.5 2.5M18.5 5.5L16 8M8 16l-2.5 2.5" },
+  { roman: "XII", name: { en: "VIBE", sv: "VIBE" },
+    keys: { en: ["Prompt","Taste","Ownership","Craft"], sv: ["Prompt","Smak","Ägarskap","Hantverk"] },
+    stages: ["explore","refine"], pal: 1,
+    icon: "M4 11v2M8 8v8M12 4v16M16 8v8M20 11v2" }
 ];
 
 // [suit index, English, Swedish]
@@ -219,14 +223,6 @@ const CARDS = [
       "Vad skulle du försvara om alla i rummet tyckte annorlunda?"],
   [9, "Which piece of this are you keeping mainly because you like it?",
       "Vilken del behåller du mest för att du själv gillar den?"],
-  [10, "Which parts of this did a model produce, and which of them have you questioned?",
-      "Vilka delar har en modell tagit fram, och vilka av dem har du ifrågasatt?"],
-  [10, "What did the AI give you first? What did you change, and why?",
-      "Vad gav AI:n dig först? Vad ändrade du, och varför?"],
-  [10, "What would a model never have suggested here? Is that part in the design?",
-      "Vad skulle en modell aldrig ha föreslagit här? Finns den delen med i designen?"],
-  [10, "How does this differ from what anyone would get from the same prompt?",
-      "Hur skiljer sig det här från vad vem som helst får av samma prompt?"],
   [10, "Where does the product let a model decide for the user? How can they see it and undo it?",
       "Var låter produkten en modell bestämma åt användaren? Hur kan de se det och ångra det?"],
   [10, "What happens when the model is confidently wrong? Who notices first?",
@@ -234,5 +230,29 @@ const CARDS = [
   [10, "How does the user know what the system can and cannot do?",
       "Hur vet användaren vad systemet kan och inte kan?"],
   [10, "What does the design do when the AI is slow, unavailable or switched off?",
-      "Vad gör designen när AI:n är långsam, otillgänglig eller avstängd?"]
+      "Vad gör designen när AI:n är långsam, otillgänglig eller avstängd?"],
+  [10, "What does the user see when the model is unsure?",
+      "Vad ser användaren när modellen är osäker?"],
+  [10, "When the user corrects the AI, what happens next time?",
+      "När användaren rättar AI:n, vad händer nästa gång?"],
+  [10, "Which task here did not need AI at all?",
+      "Vilken uppgift här behövde inte AI alls?"],
+  [10, "Who is responsible when someone acts on the model's answer?",
+      "Vem bär ansvaret när någon agerar på modellens svar?"],
+  [11, "Which parts of this did a model produce, and which of them have you questioned?",
+      "Vilka delar har en modell tagit fram, och vilka av dem har du ifrågasatt?"],
+  [11, "What did the AI give you first? What did you change, and why?",
+      "Vad gav AI:n dig först? Vad ändrade du, och varför?"],
+  [11, "What would a model never have suggested here? Is that part in the design?",
+      "Vad skulle en modell aldrig ha föreslagit här? Finns den delen med i designen?"],
+  [11, "How does this differ from what anyone would get from the same prompt?",
+      "Hur skiljer sig det här från vad vem som helst får av samma prompt?"],
+  [11, "Which part of this could you not explain if the tool disappeared?",
+      "Vilken del skulle du inte kunna förklara om verktyget försvann?"],
+  [11, "What did you accept because it looked finished?",
+      "Vad godtog du för att det såg färdigt ut?"],
+  [11, "Where does this look like every other generated interface? What would make it yours?",
+      "Var ser det här ut som alla andra genererade gränssnitt? Vad skulle göra det till ditt?"],
+  [11, "What did you decide before you prompted, and what did the prompt decide for you?",
+      "Vad bestämde du innan du promptade, och vad bestämde prompten åt dig?"]
 ];

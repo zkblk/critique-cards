@@ -11,20 +11,20 @@
   var T = {
     en: {
       saved: 'Kept', lede: 'Draw a card. Ask the question. Let the author answer.',
-      hint: 'Tap the deck.', pass: 'Pass', keep: 'Keep',
-      made: 'Made in Gothenburg with love by', more: 'More tools for designers:',
+      pass: 'Skip', keep: 'Keep',
+      made: 'Made in Gothenburg with love by', more: 'also',
       aboutTitle: 'Questions for design critique',
-      aboutLead: "A deck of 88 open questions. Use it on your own work, a teammate's, or something an AI made.",
+      aboutLead: 'A deck of ' + CARDS.length + " open questions. Use it on your own work, a teammate's, or something an AI made.",
       step1: 'Tap the deck. A random question turns over.',
       step2: 'Read it aloud. The person who made the design answers.',
-      step3: 'Keep the questions worth asking again, pass on the rest. Copy the kept ones as notes or as an AI prompt.',
-      narrow: 'Narrow the deck',
+      step3: 'Keep the questions worth asking again, skip the rest. Copy the kept ones as notes or as an AI prompt.',
+      deckTitle: 'Where is the work?',
       credit: 'Free and open source. Inspired by Design Critique Cards by David de Léon.',
       keptTitle: 'Kept questions',
       keptEmpty: 'Nothing kept yet. Keep a question and it will wait for you here.',
       copyList: 'Copy list', copyPrompt: 'Copy as AI prompt', clear: 'Clear', close: 'Close',
       questions: 'questions', backSub: 'QUESTIONS',
-      turn: 'Turn over a card', cardOpen: 'Swipe right to keep, left to pass.',
+      turn: 'Turn over a card', cardOpen: 'Swipe right to keep, left to skip.',
       aboutLabel: 'About', langLabel: 'Byt till svenska', langCode: 'SV',
       listHead: 'Questions from this critique',
       copiedList: 'Copied. Paste it into your notes.',
@@ -36,14 +36,14 @@
     },
     sv: {
       saved: 'Behållna', lede: 'Dra ett kort. Ställ frågan. Låt den som gjort designen svara.',
-      hint: 'Tryck på kortleken.', pass: 'Skippa', keep: 'Behåll',
-      made: 'Gjord i Göteborg med kärlek av', more: 'Fler verktyg för designers:',
+      pass: 'Skippa', keep: 'Behåll',
+      made: 'Gjord i Göteborg med kärlek av', more: 'även',
       aboutTitle: 'Frågor för designkritik',
-      aboutLead: 'En kortlek med 88 öppna frågor. Använd den på ditt eget arbete, en kollegas eller något en AI har gjort.',
+      aboutLead: 'En kortlek med ' + CARDS.length + ' öppna frågor. Använd den på ditt eget arbete, en kollegas eller något en AI har gjort.',
       step1: 'Tryck på kortleken. En slumpad fråga vänds upp.',
       step2: 'Läs den högt. Den som gjort designen svarar.',
       step3: 'Behåll frågorna som gav något, skippa resten. Kopiera de behållna som anteckningar eller som AI-prompt.',
-      narrow: 'Välj skede',
+      deckTitle: 'Var är arbetet?',
       credit: 'Gratis och öppen källkod. Inspirerad av Design Critique Cards av David de Léon.',
       keptTitle: 'Behållna frågor',
       keptEmpty: 'Inget behållet än. Behåll en fråga så väntar den här.',
@@ -61,18 +61,30 @@
     }
   };
 
+  // three blobs and a base colour
   var PALETTES = [
-    ['#F08A5D', '#9DB9C9', '#B58FC9'],
-    ['#F6A6B8', '#F7C59F', '#C9A7E0'],
-    ['#7FB7D9', '#F2A765', '#8FD0C8'],
-    ['#E7B25A', '#C98BB0', '#8FA9D9'],
-    ['#9BC9A5', '#E9A07E', '#A99BD6']
+    ['#F08A5D', '#9DB9C9', '#B58FC9', '#DDBBD2'],
+    ['#F6A6B8', '#F7C59F', '#C9A7E0', '#F3C6DA'],
+    ['#7FB7D9', '#F2A765', '#8FD0C8', '#B9D8E8'],
+    ['#E7B25A', '#C98BB0', '#8FA9D9', '#E9D3C4'],
+    ['#9BC9A5', '#E9A07E', '#A99BD6', '#D9DCCB']
   ];
   function panel(p) {
     return 'linear-gradient(rgba(23,17,31,.4), rgba(23,17,31,.4)), ' +
       'radial-gradient(90% 65% at 90% 100%, ' + p[0] + ' 0%, transparent 72%), ' +
       'radial-gradient(85% 60% at 0% 0%, ' + p[1] + ' 0%, transparent 74%), ' + p[2];
   }
+
+  // A new background and card back for every visit.
+  (function () {
+    var p = PALETTES[Math.floor(Math.random() * PALETTES.length)];
+    document.body.style.backgroundColor = p[3];
+    document.body.style.backgroundImage =
+      'radial-gradient(75% 55% at 8% 96%, ' + p[0] + ' 0%, transparent 70%), ' +
+      'radial-gradient(70% 50% at 96% 8%, ' + p[1] + ' 0%, transparent 72%), ' +
+      'radial-gradient(60% 45% at 72% 62%, ' + p[2] + ' 0%, transparent 70%)';
+    document.documentElement.style.setProperty('--panel', panel(p));
+  })();
 
   // ---------- state ----------
   var state = { lang: 'en', stage: 'all', open: false, current: -1, pool: [], kept: [], busy: false };
@@ -114,13 +126,57 @@
   }
 
   // ---------- rendering ----------
-  function renderBacks() {
-    var back = '<span class="back"><span class="back-frame">' +
+  function backHTML() {
+    return '<span class="back"><span class="back-frame">' +
       '<svg aria-hidden="true" width="84" height="84" viewBox="0 0 84 84" fill="none" stroke="#FFF8EE" stroke-width="1.5" stroke-linejoin="round">' +
       '<path d="M42 4l38 38-38 38L4 42z"/><path d="M42 16l26 26-26 26-26-26z"/><path d="M42 30l12 12-12 12-12-12z" fill="#FFF8EE"/></svg>' +
       '<span class="back-word">CRITIQUE</span><span class="back-sub">' + CARDS.length + ' ' + t('backSub') + '</span></span></span>';
-    document.querySelectorAll('[data-back]').forEach(function (el) { el.innerHTML = back; });
   }
+  function renderBacks() {
+    var back = backHTML();
+    document.querySelectorAll('[data-back], .pcard-back').forEach(function (el) { el.innerHTML = back; });
+  }
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  function faceHTML(i) {
+    var s = SUITS[CARDS[i][0]];
+    var text = q(i);
+    var keys = s.keys[state.lang];
+    var icon = function (w) { return '<svg aria-hidden="true" width="' + w + '" height="' + w + '" viewBox="0 0 24 24"><path d="' + s.icon + '"></path></svg>'; };
+    return '<span class="q-card"><span class="q-frame">' +
+      '<span class="q-head"><span class="q-roman">' + s.roman + '</span><span class="q-suit">' + esc(s.name[state.lang]) + '</span><span class="q-icon">' + icon(22) + '</span></span>' +
+      '<span class="q-panel" style="background:' + panel(PALETTES[s.pal]) + '"><span class="q-text' + (text.length > 84 ? ' is-long' : '') + '">' + esc(text) + '</span></span>' +
+      '<span class="q-foot"><span class="q-keys"><span>' + esc(keys[0]) + '</span><span>' + esc(keys[1]) + '</span></span>' +
+      '<span class="q-mark">' + icon(32) + '</span>' +
+      '<span class="q-keys q-keys-r"><span>' + esc(keys[2]) + '</span><span>' + esc(keys[3]) + '</span></span></span>' +
+      '</span></span>';
+  }
+
+  // ---------- the two piles beside the deck (wide screens) ----------
+  var PILE_MAX = 6;
+  function jitter(seed) {
+    var r = Math.sin(seed * 12.9898) * 43758.5453; r = r - Math.floor(r);
+    var r2 = Math.sin(seed * 78.233) * 12543.123; r2 = r2 - Math.floor(r2);
+    return { r: (r * 14 - 7).toFixed(1), ox: Math.round(r2 * 16 - 8), oy: Math.round(r * 12 - 6) };
+  }
+  function addPileCard(pile, html, cls, j) {
+    var el = document.createElement('span');
+    el.className = 'pcard ' + cls;
+    el.style.setProperty('--r', j.r + 'deg');
+    el.style.setProperty('--ox', j.ox + 'px');
+    el.style.setProperty('--oy', j.oy + 'px');
+    el.innerHTML = html;
+    pile.appendChild(el);
+    while (pile.children.length > PILE_MAX) pile.removeChild(pile.firstChild);
+  }
+  var passSeed = 1;
+  function renderKeepPile() {
+    var pile = $('pileKeep');
+    pile.innerHTML = '';
+    state.kept.slice(-PILE_MAX).forEach(function (i) { addPileCard(pile, faceHTML(i), 'pcard-face', jitter(i + 3)); });
+    $('slotKeep').classList.toggle('has-cards', state.kept.length > 0);
+  }
+  function pilesShown() { return getComputedStyle($('slotPass')).display !== 'none'; }
 
   function renderCard() {
     if (state.current < 0) return;
@@ -141,29 +197,35 @@
 
   function renderOpen() {
     card.classList.toggle('is-open', state.open);
-    $('hint').hidden = state.open;
+    $('idle').hidden = state.open;
     $('choice').hidden = !state.open;
     document.body.classList.toggle('has-open', state.open);
     card.setAttribute('aria-label', state.open ? q(state.current) + ' ' + t('cardOpen') : t('turn'));
     $('live').textContent = state.open ? SUITS[CARDS[state.current][0]].name[state.lang] + '. ' + q(state.current) : '';
   }
 
+  function countIn(id) {
+    var n = 0;
+    for (var i = 0; i < CARDS.length; i++) if (id === 'all' || SUITS[CARDS[i][0]].stages.indexOf(id) >= 0) n++;
+    return n;
+  }
   function renderStages() {
     var wrap = $('stages');
     wrap.innerHTML = '';
     STAGES.forEach(function (s) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'stage';
-      b.textContent = s.label[state.lang];
+      b.className = 'deck-row';
       b.setAttribute('aria-pressed', String(s.id === state.stage));
-      b.addEventListener('click', function () { setStage(s.id); });
+      var name = document.createElement('span'); name.className = 'deck-name'; name.textContent = s.label[state.lang];
+      var note = document.createElement('span'); note.className = 'deck-note';
+      note.textContent = s.note[state.lang] + '. ' + countIn(s.id) + ' ' + t('questions') + '.';
+      b.appendChild(name); b.appendChild(note);
+      b.addEventListener('click', function () { setStage(s.id); $('deck').close(); });
       wrap.appendChild(b);
     });
     var st = STAGES.filter(function (s) { return s.id === state.stage; })[0];
-    var n = 0;
-    for (var i = 0; i < CARDS.length; i++) if (inStage(i)) n++;
-    $('stageNote').textContent = st.note[state.lang] + '. ' + n + ' ' + t('questions') + '.';
+    $('openDeck').textContent = (st.id === 'all' ? st.note[state.lang] : st.label[state.lang]) + ': ' + countIn(st.id) + ' ' + t('questions');
   }
 
   function renderKept() {
@@ -176,16 +238,9 @@
       var b = document.createElement('span'); b.className = 'kept-q'; b.textContent = q(i);
       li.appendChild(a); li.appendChild(b); list.appendChild(li);
     });
-    var tray = $('trayList');
-    tray.innerHTML = '';
-    state.kept.slice().reverse().forEach(function (i) {
-      var li = document.createElement('li');
-      var a = document.createElement('span'); a.className = 'kept-suit'; a.textContent = SUITS[CARDS[i][0]].name[state.lang];
-      var b = document.createElement('span'); b.className = 'kept-q'; b.textContent = q(i);
-      li.appendChild(a); li.appendChild(b); tray.appendChild(li);
-    });
+    renderKeepPile();
     var has = state.kept.length > 0;
-    $('tray').hidden = !has;
+    $('keptMini').hidden = !has;
     $('keptEmpty').hidden = has;
     $('keptActions').hidden = !has;
     $('clearKept').hidden = !has;
@@ -224,21 +279,40 @@
     renderOpen();
   }
 
-  // keep: the card leaves to the right and joins the kept ones.
-  // pass: the card drops back down into the deck.
+  // keep: the card lands face up on the right pile.
+  // skip: the card turns over and lands face down on the left pile.
+  // On narrow screens there are no piles: kept flies right, skipped drops into the deck.
   function decide(kind) {
     if (state.busy || !state.open) return;
-    if (kind === 'keep' && state.kept.indexOf(state.current) < 0) {
-      state.kept.push(state.current); save(); renderKept();
+    var idx = state.current;
+    var isNew = kind === 'keep' && state.kept.indexOf(idx) < 0;
+    if (reduce.matches) {
+      if (isNew) { state.kept.push(idx); save(); renderKept(); }
+      else if (kind === 'pass' && pilesShown()) { addPileCard($('pilePass'), backHTML(), 'pcard-back', jitter(passSeed++)); $('slotPass').classList.add('has-cards'); }
+      pickNext(); renderCard(); renderOpen(); return;
     }
-    if (reduce.matches) { pickNext(); renderCard(); renderOpen(); return; }
     state.busy = true;
+    var piles = pilesShown();
+    var j = kind === 'keep' ? jitter(idx + 3) : jitter(passSeed);
     card.classList.remove('is-hover', 'is-drag');
-    card.classList.add('is-fly');
+    card.classList.add(piles ? 'is-deal' : 'is-fly');
     setStamp(kind === 'keep' ? 1 : -1);
-    if (kind === 'keep') setPose(560, 0, 0, -20); else setPose(-140, 0, 0, 640);
+    if (piles) {
+      var slot = $(kind === 'keep' ? 'slotKeep' : 'slotPass').getBoundingClientRect();
+      var home = scaler.getBoundingClientRect();
+      var dx = slot.left + slot.width / 2 - (home.left + home.width / 2) + j.ox;
+      var dy = slot.top + slot.height / 2 - (home.top + home.height / 2) + j.oy;
+      setPose(dx, 0, 0, dy, (kind === 'keep' ? 7 : -7) + Number(j.r), 0.62);
+      if (kind === 'pass') card.classList.remove('is-open');
+    } else if (kind === 'keep') {
+      setPose(560, 0, 0, -20);
+    } else {
+      setPose(-140, 0, 0, 640);
+    }
     setTimeout(function () {
-      card.classList.remove('is-fly');
+      if (isNew) { state.kept.push(idx); save(); renderKept(); }
+      else if (kind === 'pass' && piles) { addPileCard($('pilePass'), backHTML(), 'pcard-back', j); passSeed++; $('slotPass').classList.add('has-cards'); }
+      card.classList.remove('is-fly', 'is-deal');
       card.classList.add('is-snap');
       state.open = false; renderOpen();
       setPose(0, 0, 0, 0); setStamp(0);
@@ -249,17 +323,19 @@
         state.open = true; renderOpen();
         state.busy = false;
       }, 60);
-    }, 320);
+    }, piles ? 480 : 320);
   }
 
+  var table = $('table');
   function setStamp(v) {
-    card.style.setProperty('--keep', Math.max(0, Math.min(1, v)));
-    card.style.setProperty('--pass', Math.max(0, Math.min(1, -v)));
+    table.style.setProperty('--keep', Math.max(0, Math.min(1, v)));
+    table.style.setProperty('--pass', Math.max(0, Math.min(1, -v)));
   }
-  function setPose(x, rx, ry, y) {
+  function setPose(x, rx, ry, y, rz, s) {
     card.style.setProperty('--x', x + 'px');
     card.style.setProperty('--y', (y || 0) + 'px');
-    card.style.setProperty('--rz', (x / 22) + 'deg');
+    card.style.setProperty('--s', s || 1);
+    card.style.setProperty('--rz', (rz == null ? x / 22 : rz) + 'deg');
     card.style.setProperty('--rx', rx + 'deg');
     card.style.setProperty('--ry', ry + 'deg');
   }
@@ -356,7 +432,9 @@
     });
   });
   $('openAbout').addEventListener('click', function () { openSheet('about'); });
-  $('openKept').addEventListener('click', function () { renderKept(); openSheet('kept'); });
+  $('keptMini').addEventListener('click', function () { renderKept(); openSheet('kept'); });
+  $('openDeck').addEventListener('click', function () { openSheet('deck'); });
+  $('slotKeep').addEventListener('click', function () { renderKept(); openSheet('kept'); });
 
   function keptLines() {
     return state.kept.map(function (i, n) { return (n + 1) + '. ' + q(i); }).join('\n');
@@ -378,13 +456,14 @@
   function fit() {
     var w = Math.min(window.innerWidth, 520) - 56;
     var used = 0;
-    ['.top', '.lede', '.actions', '.foot'].forEach(function (s) {
+    ['.top', '.actions', '.foot'].forEach(function (s) {
       var el = document.querySelector(s);
       if (el) used += el.getBoundingClientRect().height;
     });
     var h = window.innerHeight - used - 130;
     var k = Math.max(0.72, Math.min(1.1, w / 322, h / 536));
-    scaler.style.setProperty('--k', k.toFixed(3));
+    table.style.setProperty('--k', k.toFixed(3));
+    table.style.setProperty('--pk', (k * 0.62).toFixed(3));
   }
   window.addEventListener('resize', fit);
 

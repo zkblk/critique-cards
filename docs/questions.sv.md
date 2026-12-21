@@ -1,6 +1,6 @@
 # Critique Cards: kortleken
 
-88 frågor i 11 färger. Genererad från `cards.js`.
+96 frågor i 12 färger. Genererad från `cards.js`.
 
 ## I. Syfte
 
@@ -134,13 +134,26 @@ Passar bäst: Rama in, Utforska, Förfina, Leverera
 
 ## XI. AI
 
-Passar bäst: Utforska, Förfina, Leverera
+Passar bäst: Förfina, Leverera
 
-81. Vilka delar har en modell tagit fram, och vilka av dem har du ifrågasatt?
-82. Vad gav AI:n dig först? Vad ändrade du, och varför?
-83. Vad skulle en modell aldrig ha föreslagit här? Finns den delen med i designen?
-84. Hur skiljer sig det här från vad vem som helst får av samma prompt?
-85. Var låter produkten en modell bestämma åt användaren? Hur kan de se det och ångra det?
-86. Vad händer när modellen har fel men låter säker? Vem märker det först?
-87. Hur vet användaren vad systemet kan och inte kan?
-88. Vad gör designen när AI:n är långsam, otillgänglig eller avstängd?
+81. Var låter produkten en modell bestämma åt användaren? Hur kan de se det och ångra det?
+82. Vad händer när modellen har fel men låter säker? Vem märker det först?
+83. Hur vet användaren vad systemet kan och inte kan?
+84. Vad gör designen när AI:n är långsam, otillgänglig eller avstängd?
+85. Vad ser användaren när modellen är osäker?
+86. När användaren rättar AI:n, vad händer nästa gång?
+87. Vilken uppgift här behövde inte AI alls?
+88. Vem bär ansvaret när någon agerar på modellens svar?
+
+## XII. Vibe
+
+Passar bäst: Utforska, Förfina
+
+89. Vilka delar har en modell tagit fram, och vilka av dem har du ifrågasatt?
+90. Vad gav AI:n dig först? Vad ändrade du, och varför?
+91. Vad skulle en modell aldrig ha föreslagit här? Finns den delen med i designen?
+92. Hur skiljer sig det här från vad vem som helst får av samma prompt?
+93. Vilken del skulle du inte kunna förklara om verktyget försvann?
+94. Vad godtog du för att det såg färdigt ut?
+95. Var ser det här ut som alla andra genererade gränssnitt? Vad skulle göra det till ditt?
+96. Vad bestämde du innan du promptade, och vad bestämde prompten åt dig?

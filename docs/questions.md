@@ -1,6 +1,6 @@
 # Critique Cards: the deck
 
-88 questions in 11 suits. Generated from `cards.js`.
+96 questions in 12 suits. Generated from `cards.js`.
 
 ## I. Purpose
 
@@ -134,13 +134,26 @@ Best at: Framing, Exploring, Refining, Shipping
 
 ## XI. AI
 
-Best at: Exploring, Refining, Shipping
+Best at: Refining, Shipping
 
-81. Which parts of this did a model produce, and which of them have you questioned?
-82. What did the AI give you first? What did you change, and why?
-83. What would a model never have suggested here? Is that part in the design?
-84. How does this differ from what anyone would get from the same prompt?
-85. Where does the product let a model decide for the user? How can they see it and undo it?
-86. What happens when the model is confidently wrong? Who notices first?
-87. How does the user know what the system can and cannot do?
-88. What does the design do when the AI is slow, unavailable or switched off?
+81. Where does the product let a model decide for the user? How can they see it and undo it?
+82. What happens when the model is confidently wrong? Who notices first?
+83. How does the user know what the system can and cannot do?
+84. What does the design do when the AI is slow, unavailable or switched off?
+85. What does the user see when the model is unsure?
+86. When the user corrects the AI, what happens next time?
+87. Which task here did not need AI at all?
+88. Who is responsible when someone acts on the model's answer?
+
+## XII. Vibe
+
+Best at: Exploring, Refining
+
+89. Which parts of this did a model produce, and which of them have you questioned?
+90. What did the AI give you first? What did you change, and why?
+91. What would a model never have suggested here? Is that part in the design?
+92. How does this differ from what anyone would get from the same prompt?
+93. Which part of this could you not explain if the tool disappeared?
+94. What did you accept because it looked finished?
+95. Where does this look like every other generated interface? What would make it yours?
+96. What did you decide before you prompted, and what did the prompt decide for you?
