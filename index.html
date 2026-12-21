@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Critique Cards: 88 questions to ask before you accept a design</title>
-<meta name="description" content="A free deck of 88 open questions for design critique. Draw a card, ask the question, let the author do the talking. For designers, engineers and anyone who ships work made with AI.">
+<title>Critique Cards: 88 questions for design critique</title>
+<meta name="description" content="A free deck of 88 open questions for design critique, in English and Swedish. Draw a card, ask the question, let the author answer.">
 <meta property="og:title" content="Critique Cards">
-<meta property="og:description" content="88 questions to ask before you accept a design. Yours, a teammate's or an AI's.">
+<meta property="og:description" content="Draw a card. Ask the question. Let the author answer.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#DDBBD2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317111F'/%3E%3Cpath d='M16 5l11 11-11 11L5 16z' fill='none' stroke='%23FFF8EE' stroke-width='1.6'/%3E%3Cpath d='M16 12l4 4-4 4-4-4z' fill='%23FFF8EE'/%3E%3C/svg%3E">
@@ -20,17 +20,16 @@
   <header class="top">
     <h1>Critique Cards</h1>
     <div class="top-actions">
-      <button type="button" class="pill" id="openKept">Kept <span id="keptCount">0</span></button>
-      <button type="button" class="pill" id="openAbout">About</button>
+      <button type="button" class="pill" id="openKept"><span data-t="saved">Kept</span> <span id="keptCount">0</span></button>
+      <button type="button" class="pill" id="lang" aria-label="Byt till svenska">SV</button>
+      <button type="button" class="pill pill-round" id="openAbout" aria-label="About">?</button>
     </div>
   </header>
 
-  <p class="lede">Questions to ask before you accept a design. Yours, a teammate's or an AI's.</p>
-
-  <div class="stages" role="group" aria-label="Where is the work right now?" id="stages"></div>
-  <p class="stage-note" id="stageNote"></p>
+  <p class="lede" data-t="lede">Draw a card. Ask the question. Let the author answer.</p>
 
   <main class="table" id="table">
+    <div class="side side-pass" aria-hidden="true"><kbd>←</kbd><span data-t="pass">Pass</span></div>
     <div class="scaler" id="scaler">
       <div class="pile pile-a" aria-hidden="true" data-back></div>
       <div class="pile pile-b" aria-hidden="true" data-back></div>
@@ -59,70 +58,64 @@
           </span>
         </span>
         <span class="glare" aria-hidden="true"></span>
+        <span class="stamp stamp-keep" aria-hidden="true" data-t="keep">Keep</span>
+        <span class="stamp stamp-pass" aria-hidden="true" data-t="pass">Pass</span>
       </button>
     </div>
+    <div class="side side-keep" aria-hidden="true"><span data-t="keep">Keep</span><kbd>→</kbd></div>
   </main>
 
   <div class="actions">
-    <p class="hint" id="hint">Tap the deck to turn over a question.</p>
+    <p class="hint" id="hint" data-t="hint">Tap the deck.</p>
     <div class="choice" id="choice" hidden>
-      <button type="button" class="btn btn-ghost" id="pass">Pass</button>
-      <button type="button" class="btn btn-solid" id="keep">Keep</button>
+      <button type="button" class="btn btn-ghost" id="pass" data-t="pass">Pass</button>
+      <button type="button" class="btn btn-solid" id="keep" data-t="keep">Keep</button>
     </div>
   </div>
   <p class="live" aria-live="polite" id="live"></p>
 
   <footer class="foot">
-    <div>Made in Gothenburg with love by <a href="https://zkblk.xyz" rel="noopener">zkblk</a></div>
-    <div>More tools for designers: <a href="https://skisso.app" rel="noopener">Skisso</a></div>
+    <div><span data-t="made">Made in Gothenburg with love by</span> <a href="https://zkblk.xyz" rel="noopener">zkblk</a></div>
+    <div><span data-t="more">More tools for designers:</span> <a href="https://skisso.app" rel="noopener">Skisso</a></div>
   </footer>
 </div>
 
+<aside class="tray" id="tray" hidden aria-labelledby="trayTitle">
+  <h2 class="tray-title" id="trayTitle" data-t="keptTitle">Kept questions</h2>
+  <ol class="tray-list" id="trayList"></ol>
+</aside>
+
 <dialog class="sheet" id="about" aria-labelledby="aboutTitle">
   <div class="sheet-body">
-    <h2 id="aboutTitle" tabindex="-1" autofocus>A deck of questions for design critique</h2>
-    <p>Most critiques open with "So, what do you think?" and get opinions back. AI makes it worse: a model hands you a finished-looking design in a minute, and nobody asks it why. Draw a card and ask what is on it instead.</p>
-
-    <h3>Who it is for</h3>
-    <p>Designers reviewing their own or each other's work. Engineers and product people who have to judge a design without design training. Anyone about to ship something a model made.</p>
-
-    <h3>When to use it</h3>
-    <ul>
-      <li><strong>Framing.</strong> There is a brief and no design yet. Ask about purpose, people and evidence.</li>
-      <li><strong>Exploring.</strong> Sketches, concepts or first AI drafts. Ask what makes it different and whether it is clear.</li>
-      <li><strong>Refining.</strong> A detailed design or prototype. Ask about behaviour, states and edge cases.</li>
-      <li><strong>Shipping.</strong> Before handoff or release, and after. Ask about time, responsibility and what you will measure.</li>
-    </ul>
-
-    <h3>How to play</h3>
+    <button type="button" class="sheet-x" data-close data-label="close" aria-label="Close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15"></path></svg></button>
+    <h2 id="aboutTitle" tabindex="-1" autofocus data-t="aboutTitle">Questions for design critique</h2>
+    <p data-t="aboutLead">A deck of 88 open questions. Use it on your own work, a teammate's, or something an AI made.</p>
     <ol>
-      <li>Pick where the work is. The deck narrows to the questions that fit.</li>
-      <li>Tap the deck to turn over a random card.</li>
-      <li>Read it aloud. The author answers. Two minutes per card is plenty.</li>
-      <li>Keep the questions that opened something up, pass on the rest. Swipe right or left, or use the buttons.</li>
-      <li>Open Kept at the end. Copy the list into your notes, or copy it as a prompt and let your AI assistant run the critique with you.</li>
+      <li data-t="step1">Tap the deck. A random question turns over.</li>
+      <li data-t="step2">Read it aloud. The person who made the design answers.</li>
+      <li data-t="step3">Keep the questions worth asking again, pass on the rest. Copy the kept ones as notes or as an AI prompt.</li>
     </ol>
-    <p>Alone, three cards before you call something done is a good habit. In a room, pass the phone around.</p>
 
-    <p class="fine">88 questions in 11 suits. Free and open source. Inspired by Design Critique Cards by David de Léon, whose Design Feedback Handbook is the book to read on this.</p>
-    <button type="button" class="btn btn-solid" data-close>Got it</button>
+    <h3 id="narrowLabel" data-t="narrow">Narrow the deck</h3>
+    <div class="stages" role="group" aria-labelledby="narrowLabel" id="stages"></div>
+    <p class="fine" id="stageNote"></p>
+
+    <p class="fine"><span data-t="credit">Free and open source. Inspired by Design Critique Cards by David de Léon.</span> <a href="https://github.com/zkblk/critique-cards" rel="noopener">GitHub</a></p>
   </div>
 </dialog>
 
 <dialog class="sheet" id="kept" aria-labelledby="keptTitle">
   <div class="sheet-body">
-    <h2 id="keptTitle" tabindex="-1" autofocus>Kept questions</h2>
-    <p id="keptEmpty">Nothing kept yet. Keep a question when it is worth asking, and it will wait for you here.</p>
+    <button type="button" class="sheet-x" data-close data-label="close" aria-label="Close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15"></path></svg></button>
+    <h2 id="keptTitle" tabindex="-1" autofocus data-t="keptTitle">Kept questions</h2>
+    <p id="keptEmpty" data-t="keptEmpty">Nothing kept yet. Keep a question and it will wait for you here.</p>
     <ol class="kept-list" id="keptList"></ol>
     <div class="sheet-actions" id="keptActions" hidden>
-      <button type="button" class="btn btn-ghost" id="copyList">Copy list</button>
-      <button type="button" class="btn btn-ghost" id="copyPrompt">Copy as AI prompt</button>
+      <button type="button" class="btn btn-ghost" id="copyList" data-t="copyList">Copy list</button>
+      <button type="button" class="btn btn-ghost" id="copyPrompt" data-t="copyPrompt">Copy as AI prompt</button>
     </div>
     <p class="fine" id="copyNote" aria-live="polite"></p>
-    <div class="sheet-actions">
-      <button type="button" class="btn btn-ghost" id="clearKept" hidden>Clear</button>
-      <button type="button" class="btn btn-solid" data-close>Back to the deck</button>
-    </div>
+    <button type="button" class="btn btn-ghost" id="clearKept" hidden data-t="clear">Clear</button>
   </div>
 </dialog>
 

@@ -21,17 +21,16 @@ A small, free web app: a deck of open questions for design critique. Draw a card
 
 ## How to play
 
-1. Pick where the work is. The deck narrows to the questions that fit.
-2. Tap the deck to turn over a random card.
-3. Read it aloud. The author answers. Two minutes per card is plenty.
-4. Keep or pass. Swipe right or left, use the buttons, or the arrow keys.
-5. Open Kept. Copy the list, or copy it as an AI prompt.
+1. Tap the deck. A random question turns over.
+2. Read it aloud. The person who made the design answers. Two minutes per card is plenty.
+3. Keep or pass. Swipe right to keep and left to pass, use the buttons, or the arrow keys. A passed card drops back into the deck. Kept cards stay open beside the deck on wide screens.
+4. Open Kept. Copy the list, or copy it as an AI prompt.
 
-Alone, three cards before you call something done is a good habit.
+The stage filter lives under the question mark. The interface and all questions are in English and Swedish.
 
 ## The deck
 
-11 suits, 8 questions each. The full list is in [docs/questions.md](docs/questions.md). The data lives in `cards.js`.
+11 suits, 8 questions each. The full list is in [docs/questions.md](docs/questions.md), in Swedish in [docs/questions.sv.md](docs/questions.sv.md). The data lives in `cards.js`.
 
 ## Run it locally
 
@@ -53,9 +52,9 @@ Then open http://localhost:8080.
 
 - `index.html`: page and the two sheets (About, Kept)
 - `styles.css`: mesh gradient, film grain, card, flip, shine
-- `cards.js`: stages, suits and all questions
+- `cards.js`: stages, suits and all questions, in English and Swedish
 - `app.js`: drawing, swiping, keeping, copying
-- `docs/questions.md`: the deck as a readable list
+- `docs/questions.md`, `docs/questions.sv.md`: the deck as readable lists
 
 ## Credits
 

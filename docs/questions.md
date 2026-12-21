@@ -1,6 +1,6 @@
 # Critique Cards: the deck
 
-88 questions in 11 suits. Source of truth is `cards.js`; this file is generated from it.
+88 questions in 11 suits. Generated from `cards.js`.
 
 ## I. Purpose
 
