@@ -1,0 +1,138 @@
+// Critique Cards: the deck.
+// 11 suits, 8 questions each. All questions are original to this project.
+// Stages say when a suit is most useful: frame, explore, refine, ship.
+
+const STAGES = [
+  { id: 'all', label: 'All', note: 'The whole deck' },
+  { id: 'frame', label: 'Framing', note: 'There is a brief, no design yet' },
+  { id: 'explore', label: 'Exploring', note: 'Sketches, concepts, first AI drafts' },
+  { id: 'refine', label: 'Refining', note: 'Detailed design or a prototype' },
+  { id: 'ship', label: 'Shipping', note: 'Before handoff, release, and after' }
+];
+
+const SUITS = [
+  { roman: 'I', name: 'PURPOSE', keys: ['Focus', 'Intent', 'Scope', 'Choice'], stages: ['frame', 'explore'], pal: 0,
+    icon: 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8zM12 12h.01' },
+  { roman: 'II', name: 'PEOPLE', keys: ['Audience', 'Context', 'Edges', 'Fit'], stages: ['frame', 'explore'], pal: 1,
+    icon: 'M9 11a3 3 0 1 0 0-6a3 3 0 0 0 0 6zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.2a3 3 0 0 1 0 5.6M18 14.3c1.8.9 3 2.8 3 5' },
+  { roman: 'III', name: 'EVIDENCE', keys: ['Proof', 'Doubt', 'Test', 'Signal'], stages: ['frame', 'refine', 'ship'], pal: 2,
+    icon: 'M10.5 17a6.5 6.5 0 1 0 0-13a6.5 6.5 0 0 0 0 13zM15.5 15.5L21 21' },
+  { roman: 'IV', name: 'LANDSCAPE', keys: ['Difference', 'Convention', 'Origin', 'Edge'], stages: ['explore'], pal: 3,
+    icon: 'M2 19l6.5-11 4.5 7 2.5-3.5L22 19zM18 5h.01' },
+  { roman: 'V', name: 'CLARITY', keys: ['Hierarchy', 'Attention', 'Words', 'Order'], stages: ['explore', 'refine'], pal: 4,
+    icon: 'M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12zM12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 0 0 0-5z' },
+  { roman: 'VI', name: 'BEHAVIOUR', keys: ['Feedback', 'States', 'Errors', 'Flow'], stages: ['refine', 'ship'], pal: 0,
+    icon: 'M5 3l14 7.5-6.2 1.8L11 18.5zM14 15l4.5 5' },
+  { roman: 'VII', name: 'EMOTION', keys: ['Feeling', 'Character', 'Trust', 'Delight'], stages: ['explore', 'refine'], pal: 1,
+    icon: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z' },
+  { roman: 'VIII', name: 'TIME', keys: ['Memory', 'Return', 'Growth', 'Upkeep'], stages: ['refine', 'ship'], pal: 2,
+    icon: 'M6 3h12M6 21h12M7 3c0 5 5 5 5 9s-5 4-5 9M17 3c0 5-5 5-5 9s5 4 5 9' },
+  { roman: 'IX', name: 'RESPONSIBILITY', keys: ['Honesty', 'Ethics', 'Consent', 'Care'], stages: ['refine', 'ship'], pal: 3,
+    icon: 'M12 4v16M7 20h10M4 7h16M4 7l-2.5 6a3 3 0 0 0 5 0zM20 7l-2.5 6a3 3 0 0 0 5 0z' },
+  { roman: 'X', name: 'REFLECTION', keys: ['Courage', 'Doubt', 'Candour', 'Growth'], stages: ['frame', 'explore', 'refine', 'ship'], pal: 4,
+    icon: 'M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z' },
+  { roman: 'XI', name: 'AI', keys: ['Model', 'Judgement', 'Control', 'Limits'], stages: ['explore', 'refine', 'ship'], pal: 0,
+    icon: 'M8 8h8v8H8zM12 3v5M12 16v5M3 12h5M16 12h5M5.5 5.5L8 8M16 16l2.5 2.5M18.5 5.5L16 8M8 16l-2.5 2.5' }
+];
+
+// [suit index, question]
+const CARDS = [
+  [0, 'What would success look like a year from now? How would you notice it?'],
+  [0, 'If the design could only do one thing well, what should it be?'],
+  [0, 'What have you deliberately decided not to solve?'],
+  [0, "Whose problem is this really: the users', the business's or ours?"],
+  [0, 'What would be lost if this design never shipped?'],
+  [0, 'What is the smallest version of this that would still be worth making?'],
+  [0, 'Which goal wins when two of your goals pull in different directions?'],
+  [0, 'What would have to be true for this to be the wrong thing to build?'],
+
+  [1, 'Who is this design not for? What happens when they show up anyway?'],
+  [1, 'What is the user doing just before they arrive and just after they leave?'],
+  [1, 'How does the experience differ for someone using it for the first time and for the hundredth time?'],
+  [1, 'What state of mind is the user in when they meet this design? Rushed, anxious, curious, bored?'],
+  [1, 'Who else is affected by this design without ever using it?'],
+  [1, 'Which real person did you have in mind while designing this? What would they say?'],
+  [1, 'What does the user already know, and what are you assuming they know?'],
+  [1, "What competes for the user's attention at the moment they use this?"],
+
+  [2, 'How do you know this is a real problem? What have you seen or heard yourself?'],
+  [2, 'Which decisions here rest on evidence and which on a hunch?'],
+  [2, 'What is the riskiest assumption in this design? How could you test it cheaply?'],
+  [2, 'What result would make you change your mind?'],
+  [2, 'What did users do or say that surprised you?'],
+  [2, 'Where do what people say and what people do point in different directions?'],
+  [2, 'How will you measure whether this design works? Which number could mislead you?'],
+  [2, 'What do you wish you knew before going any further?'],
+
+  [3, 'Which conventions are you following, and which are you breaking on purpose?'],
+  [3, 'What can you learn from a completely different field that faces the same problem?'],
+  [3, 'If a competitor copied this tomorrow, what would still be yours?'],
+  [3, 'What would users have to give up or unlearn to switch to this design?'],
+  [3, 'Why has nobody solved this already? What do you know that they did not?'],
+  [3, 'How will this design look in five years? Which parts will age first?'],
+  [3, 'Where is the design following a trend rather than a need?'],
+  [3, 'What does this design ask people to do that they already do somewhere else? How do they do it there?'],
+
+  [4, 'What is the first thing people notice? Is it the thing you want them to notice?'],
+  [4, 'Can someone tell where they are, what they can do here and how to get started within a few seconds?'],
+  [4, 'What would a newcomer misunderstand? What would they guess wrong?'],
+  [4, 'How would you explain this design in one sentence, without showing it?'],
+  [4, 'What do the words in the design say about who it is for? Where does the tone change?'],
+  [4, 'What have you made equally important that is not equally important?'],
+  [4, 'What does the user have to remember, work out or look up that the design could carry for them?'],
+  [4, 'Where does this design behave differently from the rest of the system it belongs to? Is that on purpose?'],
+
+  [5, 'How does the user know that their action worked?'],
+  [5, 'What does the design look like with nothing in it, and with far too much in it?'],
+  [5, 'What happens while the user is waiting? What do they believe is happening?'],
+  [5, 'Which mistakes can users make, and how easily can they undo them?'],
+  [5, 'Which mistakes could the design make impossible rather than explain afterwards?'],
+  [5, 'Which step could be removed without the user missing it?'],
+  [5, 'Where does the design interrupt the user? Is each interruption worth it?'],
+  [5, 'What does the design do when the user does nothing?'],
+
+  [6, 'How should people feel when they are finished? What will they remember tomorrow?'],
+  [6, 'If this design were a person, how would it speak and behave? Where does it step out of character?'],
+  [6, 'Where does the design ask for trust? What has it done to earn it?'],
+  [6, 'Which moment in the experience is the best one? Which is the worst?'],
+  [6, 'What would make someone tell a friend about this?'],
+  [6, 'Where does the design make people feel clever, and where does it make them feel stupid?'],
+  [6, 'What is here because it is beautiful, and what is here because it is useful? Do the two help each other?'],
+  [6, 'What does the design sound like when it has to say no?'],
+
+  [7, 'How does the design hold up in another language, script or culture?'],
+  [7, 'What happens when the user is interrupted halfway and comes back a week later?'],
+  [7, 'How will the design change as users become experts?'],
+  [7, 'What does the design depend on that you do not control?'],
+  [7, 'Who will look after this design when you have moved on? What do they need to know?'],
+  [7, 'What will be hardest to build? What would you cut first if time ran out?'],
+  [7, 'What happens when a user wants to leave, cancel or take their data with them?'],
+  [7, 'Which rare case will hurt the most when it finally happens?'],
+
+  [8, 'How could this design be misused? Who could be harmed?'],
+  [8, 'Does the design help users do what they want, or what we want them to do? Where do the two diverge?'],
+  [8, 'What does the design know about its users? Would they be comfortable seeing all of it?'],
+  [8, 'What happens if people use this far more than you intended?'],
+  [8, 'Which choices has the design already made for the user? Can they see and change them?'],
+  [8, 'What can be done with one hand, without sound, without colour or without a pointer?'],
+  [8, 'Who gains and who loses if this design succeeds?'],
+  [8, 'What would you be uncomfortable explaining to a user face to face?'],
+
+  [9, 'Which decision took the longest to make? What did you trade away?'],
+  [9, 'What feedback are you hoping not to get today?'],
+  [9, 'What did you believe at the start that you no longer believe?'],
+  [9, 'Which part did you design first, and how has that shaped everything else?'],
+  [9, 'What is here because it was easy to make, not because it is right?'],
+  [9, 'If you had one more week, where would it go? If you had one day less, what would go?'],
+  [9, 'What would you defend if everyone in the room disagreed?'],
+  [9, 'Which piece of this are you keeping mainly because you like it?'],
+
+  [10, 'Which parts of this did a model produce, and which of them have you questioned?'],
+  [10, 'What did the AI give you first? What did you change, and why?'],
+  [10, 'What would a model never have suggested here? Is that part in the design?'],
+  [10, 'How does this differ from what anyone would get from the same prompt?'],
+  [10, 'Where does the product let a model decide for the user? How can they see it and undo it?'],
+  [10, 'What happens when the model is confidently wrong? Who notices first?'],
+  [10, 'How does the user know what the system can and cannot do?'],
+  [10, 'What does the design do when the AI is slow, unavailable or switched off?']
+];
