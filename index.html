@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair:opsz,wdth,wght@5..1200,87.5..112.5,300..900&family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
 <div class="app">
@@ -36,7 +36,8 @@
       <div class="pile pile-a" aria-hidden="true" data-back></div>
       <div class="pile pile-b" aria-hidden="true" data-back></div>
       <div class="pile pile-c" aria-hidden="true" data-back></div>
-      <button type="button" class="card" id="card" aria-label="Turn over a card">
+      <div class="card" id="card">
+        <button type="button" class="card-hit" id="cardHit" aria-label="Turn over a card"></button>
         <span class="flipper" id="flipper">
           <span class="face face-back" data-back></span>
           <span class="face face-front">
@@ -52,7 +53,7 @@
                 </span>
                 <span class="q-foot">
                   <span class="q-keys"><span id="k1"></span><span id="k2"></span></span>
-                  <span class="q-mark"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24"><path id="qIconB" d=""></path></svg></span>
+                  <span class="q-tools"><button type="button" class="q-tool" id="copyQ" data-label="copyQ" aria-label="Copy question" disabled><svg class="i-def" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M9 9h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1ZM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg><svg class="i-ok" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button><button type="button" class="q-tool" id="copyQAI" data-label="copyQAI" aria-label="Copy for AI" disabled><span class="i-def" aria-hidden="true">AI</span><svg class="i-ok" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></span>
                   <span class="q-keys q-keys-r"><span id="k3"></span><span id="k4"></span></span>
                 </span>
               </span>
@@ -62,7 +63,7 @@
         <span class="glare" aria-hidden="true"></span>
         <span class="stamp stamp-keep" aria-hidden="true" data-t="keep">Keep</span>
         <span class="stamp stamp-pass" aria-hidden="true" data-t="pass">Skip</span>
-      </button>
+      </div>
     </div>
     <button type="button" class="slot slot-keep" id="slotKeep" data-label="keptTitle" aria-label="Kept questions">
       <svg class="slot-mark" aria-hidden="true" width="28" height="28" viewBox="0 0 18 18"><path d="M3 9.5l4 4L15 4.5"></path></svg>
@@ -152,7 +153,7 @@
   <p class="live" id="copyNote" aria-live="polite"></p>
 </dialog>
 
-<script src="cards.js?v=12"></script>
-<script src="app.js?v=12"></script>
+<script src="cards.js?v=13"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>

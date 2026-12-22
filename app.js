@@ -29,6 +29,8 @@
       credit: 'Free and open source.',
       keptTitle: 'Kept questions',
       keptEmpty: 'Nothing kept yet. Keep a question and it will wait for you here.',
+      copyQ: 'Copy question', copyQAI: 'Copy for AI',
+      promptOne: 'You are a design critic. I will share a design with you. Ask me the question below. After my answer, point out what I have not thought through. Do not suggest solutions yet.',
       copyList: 'Copy list', copyPrompt: 'Copy for AI', clear: 'Clear', close: 'Close', copied: 'Copied',
       questions: 'questions', backSub: 'QUESTIONS',
       turn: 'Turn over a card', cardOpen: 'Swipe right to keep, left to skip.',
@@ -61,6 +63,8 @@
       credit: 'Gratis och öppen källkod.',
       keptTitle: 'Behållna frågor',
       keptEmpty: 'Inget behållet än. Behåll en fråga så väntar den här.',
+      copyQ: 'Kopiera frågan', copyQAI: 'Kopiera för AI',
+      promptOne: 'Du är designkritiker. Jag delar en design med dig. Ställ frågan nedan. Peka efter mitt svar ut det jag inte har tänkt igenom. Föreslå inga lösningar än.',
       copyList: 'Kopiera lista', copyPrompt: 'Kopiera för AI', clear: 'Rensa', close: 'Stäng', copied: 'Kopierat',
       questions: 'frågor', backSub: 'FRÅGOR',
       turn: 'Vänd upp ett kort', cardOpen: 'Svep höger för att behålla, vänster för att skippa.',
@@ -200,7 +204,6 @@
     $('qRoman').textContent = s.roman;
     $('qSuit').textContent = s.name[state.lang];
     $('qIconA').setAttribute('d', s.icon);
-    $('qIconB').setAttribute('d', s.icon);
     $('qText').textContent = text;
     $('qText').classList.toggle('is-long', text.length > 84);
     $('qPanel').style.background = panel(PALETTES[s.pal]);
@@ -214,7 +217,13 @@
     $('idle').hidden = state.open;
     $('choice').hidden = !state.open;
     document.body.classList.toggle('has-open', state.open);
-    card.setAttribute('aria-label', state.open ? q(state.current) + ' ' + t('cardOpen') : t('turn'));
+    var hit = $('cardHit');
+    var hadFocus = document.activeElement === hit;
+    hit.setAttribute('aria-label', t('turn'));
+    hit.hidden = state.open;
+    $('copyQ').disabled = !state.open;
+    $('copyQAI').disabled = !state.open;
+    if (state.open && hadFocus) $('keep').focus();
     $('live').textContent = state.open ? SUITS[CARDS[state.current][0]].name[state.lang] + '. ' + q(state.current) : '';
   }
 
@@ -415,10 +424,31 @@
     if (moved) { moved = false; return; }
     if (!state.open) draw();
   });
-  card.addEventListener('keydown', function (e) {
-    if (!state.open) return;
+  document.addEventListener('keydown', function (e) {
+    if (!state.open || document.querySelector('dialog[open]')) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); decide('keep'); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); decide('pass'); }
+  });
+
+  // Copy the open question straight from the card, plain or wrapped in a prompt.
+  function copyFromCard(btn, text) {
+    var done = function (msg) { $('live').textContent = msg; };
+    if (!(navigator.clipboard && navigator.clipboard.writeText)) { done(t('copyFail')); return; }
+    navigator.clipboard.writeText(text).then(function () {
+      done(t('copied'));
+      btn.classList.add('is-done');
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function () { btn.classList.remove('is-done'); }, 1600);
+    }, function () { done(t('copyFail')); });
+  }
+  ['copyQ', 'copyQAI'].forEach(function (id) {
+    var btn = $(id);
+    btn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (!state.open) return;
+      copyFromCard(btn, id === 'copyQ' ? q(state.current) : t('promptOne') + '\n\n' + q(state.current));
+    });
   });
 
   $('keep').addEventListener('click', function () { decide('keep'); });

@@ -177,7 +177,17 @@ a { color: var(--ink); font-weight: 600; }
 .q-foot { display: flex; height: 62px; flex: none; border-top: 1.5px solid var(--ink); font-size: 10px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; line-height: 1.7; }
 .q-keys { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-left: 12px; }
 .q-keys-r { align-items: flex-end; padding: 0 12px 0 0; }
-.q-mark { width: 74px; display: flex; align-items: center; justify-content: center; border-left: 1.5px solid var(--ink); border-right: 1.5px solid var(--ink); }
+.q-mark { width: 100px; flex: none; display: flex; align-items: center; justify-content: center; border-left: 1.5px solid var(--ink); border-right: 1.5px solid var(--ink); }
+.q-tools { width: 100px; flex: none; display: flex; border-left: 1.5px solid var(--ink); border-right: 1.5px solid var(--ink); }
+.q-tool { flex: 1; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--ink); font-family: var(--sans); font-size: 13px; font-weight: 700; letter-spacing: .06em; transition: background-color .15s ease; }
+.q-tool + .q-tool { border-left: 1.5px solid var(--ink); }
+.q-tool:focus-visible { outline-offset: -4px; }
+.q-tool:active { background: rgba(23, 17, 31, .14); }
+.q-tool .i-ok, .q-tool.is-done .i-def { display: none; }
+.q-tool.is-done .i-ok { display: block; }
+.card { cursor: pointer; }
+.card-hit { position: absolute; inset: 0; z-index: 3; border-radius: 26px; }
+.card-hit[hidden] { display: none; }
 
 .actions { position: relative; width: 100%; min-height: 76px; display: flex; align-items: center; justify-content: center; }
 .idle { display: flex; flex-direction: column; align-items: center; gap: 2px; }
@@ -261,6 +271,7 @@ a { color: var(--ink); font-weight: 600; }
 .round, .btn, .pill, .sheet-x, .stage, .deck-row, .link-btn, .deck-pick { transition: transform .16s ease-out, background-color .15s ease, color .15s ease; }
 .round:active, .btn:active, .pill:active, .sheet-x:active { transform: scale(.97); }
 @media (hover: hover) and (pointer: fine) {
+  .q-tool:hover { background: rgba(23, 17, 31, .08); }
   a:hover { color: #4A2F63; }
   .deck-row:hover { background: rgba(23, 17, 31, .08); }
   .deck-pick:hover { color: #4A2F63; }
