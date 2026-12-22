@@ -33,6 +33,7 @@
       putBack: 'Put back', undo: 'Undo', removeCard: 'Remove',
       tagline: 'A deck of ' + CARDS.length + ' critique questions for designers and product teams.',
       brandSub: 'Critique cards for design',
+      filterWord: 'Filter',
       hint: 'About Syna', filterLabel: 'Filter the deck',
       authorLabel: 'From the maker', linksLabel: 'More from me',
       me2: 'I build small tools for design work when the ones I need do not exist. Syna is one of them.',
@@ -75,6 +76,7 @@
       putBack: 'Lägg tillbaka', undo: 'Ångra', removeCard: 'Ta bort',
       tagline: 'En kortlek med ' + CARDS.length + ' kritikfrågor för designers och produktteam.',
       brandSub: 'Reflektionskort för design',
+      filterWord: 'Filter',
       hint: 'Om Syna', filterLabel: 'Filtrera kortleken',
       authorLabel: 'Från skaparen', linksLabel: 'Mer från mig',
       me2: 'Jag bygger små verktyg för designarbete när de jag behöver inte finns. Syna är ett av dem.',
@@ -238,6 +240,7 @@
     var hadFocus = document.activeElement === hit;
     hit.setAttribute('aria-label', t('turn'));
     hit.hidden = state.open;
+    if (state.open) table.classList.add('is-started');
     $('copyQ').disabled = !state.open;
     $('copyQAI').disabled = !state.open;
     if (state.open && hadFocus) $('keep').focus();
@@ -268,7 +271,7 @@
     var on = st.id !== 'all';
     $('filter').classList.toggle('is-on', on);
     $('filterName').hidden = !on;
-    $('filterName').textContent = on ? st.label[state.lang] + ' · ' + countIn(st.id) : '';
+    $('filterName').textContent = on ? '· ' + st.label[state.lang] + ' · ' + countIn(st.id) : '';
     $('openFilter').setAttribute('aria-label', t('filterLabel') + (on ? ': ' + st.label[state.lang] : ''));
   }
 
@@ -632,11 +635,12 @@
     // on wide screens three equal cards share the table: skipped, deck, kept
     var w = wide ? (window.innerWidth * 0.8 - 2 * Math.min(150, Math.max(48, window.innerWidth * 0.07))) / 3 : Math.min(window.innerWidth, 520) - 56;
     var used = 0;
-    ['.top', '.filter', '.actions', '.hint'].forEach(function (s) {
+    ['.top', '.hint'].forEach(function (s) {
       var el = document.querySelector(s);
       if (el) used += el.getBoundingClientRect().height;
     });
-    var h = window.innerHeight - used - (wide ? 120 : 110);
+    // room for the filter above the card and the buttons below it
+    var h = window.innerHeight - used - 236;
     var k = Math.max(0.72, Math.min(1.1, w / 322, h / 536));
     table.style.setProperty('--k', k.toFixed(3));
     table.style.setProperty('--pk', k.toFixed(3));

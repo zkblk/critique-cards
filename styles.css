@@ -85,17 +85,18 @@ a.pill { display: inline-flex; align-items: center; justify-content: center; tex
 .table { position: relative; flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; gap: clamp(48px, 7vw, 150px); padding: 18px 0 10px; }
 
 /* the big word that appears over the side you are dragging towards */
-.word { display: none; position: absolute; top: 0; z-index: 3; white-space: nowrap; pointer-events: none; font-family: var(--serif); font-stretch: 87.5%; font-size: 84px; line-height: 1; letter-spacing: -.02em; }
-.word-pass { right: calc(50% + 161px * var(--k, 1) + 60px); transform: rotate(-8deg); opacity: var(--pass, 0); }
-.word-keep { left: calc(50% + 161px * var(--k, 1) + 60px); transform: rotate(8deg); opacity: var(--keep, 0); }
+.word { display: none; position: absolute; top: calc(50% + 44px); z-index: 5; padding: 10px 26px 14px; white-space: nowrap; pointer-events: none; background: var(--cream); border: 1.5px solid var(--ink); border-radius: 22px; font-family: var(--serif); font-stretch: 87.5%; font-size: 64px; line-height: 1; letter-spacing: -.02em; }
+.word-pass { left: calc(50% - 322px * var(--k, 1) - clamp(48px, 7vw, 150px)); transform: translate(-50%, -50%) rotate(-12deg); opacity: var(--pass, 0); }
+.word-keep { left: calc(50% + 322px * var(--k, 1) + clamp(48px, 7vw, 150px)); transform: translate(-50%, -50%) rotate(12deg); opacity: var(--keep, 0); }
 
 /* the two piles beside the deck: skipped cards face down on the left, kept cards face up on the right */
 .slot { display: none; position: relative; flex: none; width: calc(322px * var(--pk, 1)); height: calc(536px * var(--pk, 1)); border-radius: calc(26px * var(--pk, 1)); }
 .slot-pass { transform: translateY(44px) rotate(-12deg); }
 .slot-keep { transform: translateY(44px) rotate(12deg); }
-.slot::before { content: ''; position: absolute; inset: 0; border: 1.5px dashed rgba(23, 17, 31, .45); border-radius: inherit; }
+.slot::before { content: ''; position: absolute; inset: 0; border: 1.5px dashed rgba(23, 17, 31, .38); border-radius: inherit; opacity: 0; transition: opacity .3s ease; }
+.table.is-started .slot::before, .table.is-started .slot-mark { opacity: 1; }
 .slot.has-cards::before { border-color: transparent; }
-.slot-mark { position: absolute; left: 50%; top: 50%; margin: -14px 0 0 -14px; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.slot-mark { position: absolute; left: 50%; top: 50%; margin: -14px 0 0 -14px; opacity: 0; transition: opacity .3s ease; fill: none; stroke: rgba(23, 17, 31, .5); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .slot.has-cards .slot-mark { display: none; }
 .slot-pile { position: absolute; inset: 0; display: block; }
 .pcard { position: absolute; display: block; width: 322px; height: 536px; left: calc((322px * var(--pk, 1) - 322px) / 2); top: calc((536px * var(--pk, 1) - 536px) / 2); border-radius: 26px; transform: translate(var(--ox, 0px), var(--oy, 0px)) scale(var(--pk, 1)) rotate(var(--r, 0deg)); box-shadow: 0 14px 26px -8px rgba(40, 20, 60, .45); }
@@ -167,9 +168,10 @@ a.pill { display: inline-flex; align-items: center; justify-content: center; tex
 .back-frame::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; background: var(--foil); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
 .back-mark { display: block; width: 132px; height: 80px; background: var(--foil); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='76 86 104 84'%3E%3Cpath fill-rule='evenodd' d='M82 128a60 60 0 0 1 92 0a60 60 0 0 1-92 0ZM128 111a17 17 0 1 0 0 34a17 17 0 0 0 0-34Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='76 86 104 84'%3E%3Cpath fill-rule='evenodd' d='M82 128a60 60 0 0 1 92 0a60 60 0 0 1-92 0ZM128 111a17 17 0 1 0 0 34a17 17 0 0 0 0-34Z'/%3E%3C/svg%3E") center / contain no-repeat; }
 .back-word, .back-sub { background: var(--foil); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
-.back-frame::before, .back-mark, .back-word, .back-sub { background-size: 320% 100%; animation: foil 7s ease-in-out infinite alternate; }
+/* the foil catches the light once when the page opens, then only moves with the pointer */
+.back-frame::before, .back-mark, .back-word, .back-sub { background-size: 320% 100%; background-position: 62% 0; animation: foil 2.4s cubic-bezier(.4, 0, .2, 1) 1 both; transition: background-position .5s ease-out; }
 .card.is-hover .back-frame::before, .card.is-hover .back-mark, .card.is-hover .back-word, .card.is-hover .back-sub { animation: none; background-position: var(--gx, 30%) 0; }
-@keyframes foil { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+@keyframes foil { from { background-position: 0% 0; } to { background-position: 62% 0; } }
 
 /* card face */
 .q-card { position: absolute; inset: 0; display: block; padding: 13px; background: var(--cream); border-radius: 26px; color: var(--ink); text-align: left; }
@@ -203,10 +205,9 @@ a.pill { display: inline-flex; align-items: center; justify-content: center; tex
 .card-hit { position: absolute; inset: 0; z-index: 3; border-radius: 26px; }
 .card-hit[hidden] { display: none; }
 
-.actions { position: relative; z-index: 4; width: 100%; min-height: 76px; display: flex; align-items: center; justify-content: center; }
+.actions { position: absolute; left: 0; top: calc(50% + 4px + 268px * var(--k, 1) + 16px); z-index: 4; width: 100%; min-height: 76px; display: flex; align-items: center; justify-content: center; }
 .idle { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .idle[hidden] { display: none; }
-.deck-pick { min-height: 44px; padding: 0 12px; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 /* phones have no pile on the table, so the kept count sits beside the buttons */
 .kept-mini { position: absolute; right: 0; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 12px; background: var(--cream); border: 1.5px solid var(--ink); font-size: 14px; font-weight: 600; box-shadow: 3px 3px 0 var(--ink); }
 .kept-mini[hidden] { display: none; }
@@ -224,10 +225,11 @@ a.pill { display: inline-flex; align-items: center; justify-content: center; tex
 
 .foot { font-size: 13px; line-height: 1.6; }
 .hint { margin-top: 6px; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; text-decoration: none; }
+@media (max-height: 700px) { .hint { display: none; } }
 .hint svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* filter: one small button above the deck, a panel under it */
-.filter { position: relative; z-index: 6; margin-top: 4px; display: flex; justify-content: center; }
+.filter { position: absolute; left: 0; right: 0; top: calc(50% + 4px - 268px * var(--k, 1) - 56px); z-index: 6; display: flex; justify-content: center; }
 .filter-btn { position: relative; min-width: 44px; height: 44px; padding: 0 12px; border-radius: 22px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; transition: background-color .15s ease, transform .16s ease-out; }
 .filter-btn svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
 .filter-btn:active { transform: scale(.97); }
@@ -254,7 +256,7 @@ a.pill { display: inline-flex; align-items: center; justify-content: center; tex
 .more h2 { margin: 0; font-family: var(--serif); font-stretch: 87.5%; font-weight: 400; font-size: 52px; line-height: 1; letter-spacing: -.01em; }
 .more p.more-tag { margin: 8px 0 0; font-size: 16px; line-height: 1.4; }
 .more p.more-lead { margin: 0; max-width: 24ch; font-family: var(--serif); font-size: clamp(28px, 4.4vw, 46px); line-height: 1.22; }
-.qmark { display: block; height: .5em; font-family: var(--serif); font-size: 2.4em; line-height: 1; color: #6B4A86; }
+.qmark { display: block; height: .5em; font-family: var(--serif); font-size: 2.4em; line-height: 1; color: #9A7421; }
 .more-grid { display: grid; grid-template-columns: 1fr; gap: 0; }
 .more-grid > section, .more-author > div { padding: 26px 0; border-top: 1.5px solid var(--ink); display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 20px; }
 .more h3 { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
@@ -302,7 +304,6 @@ a.pill { display: inline-flex; align-items: center; justify-content: center; tex
   .top { max-width: 480px; }
 }
 @media (min-width: 1100px) {
-  .actions { margin-top: -34px; }
   .app { max-width: 1680px; }
   .slot, .word { display: block; }
   .kept-mini { display: none; }
@@ -348,21 +349,20 @@ a.pill { display: inline-flex; align-items: center; justify-content: center; tex
 @media (max-width: 700px) { .spread-row { justify-content: flex-start; padding: 26px calc(50vw - 161px * var(--sk, 1)); } .spread-head h2 { font-size: 28px; } }
 
 /* motion: press feedback, hover only where a pointer can hover */
-.round, .btn, .pill, .sheet-x, .stage, .deck-row, .link-btn, .deck-pick { transition: transform .16s ease-out, background-color .15s ease, color .15s ease; }
+.round, .btn, .pill, .sheet-x, .stage, .deck-row, .link-btn { transition: transform .16s ease-out, background-color .15s ease, color .15s ease; }
 .round:active, .btn:active, .pill:active, .sheet-x:active { transform: scale(.97); }
 @media (hover: hover) and (pointer: fine) {
   .filter:not(.is-on) .filter-btn:hover { background: rgba(23, 17, 31, .1); }
   .slot-pass.has-cards:hover .slot-pile { filter: none; }
   .chip:hover { background: var(--ink); color: var(--cream-text); }
   .slot-keep.has-cards:hover .slot-pile { transform: translateY(-8px); }
-  .spread-x:hover { background: #4A2F63; }
+  .spread-x:hover { background: #3A3046; }
   .q-tool:hover { background: rgba(23, 17, 31, .08); }
-  a:hover { color: #4A2F63; }
+  a:hover { color: #7A5A16; }
   .deck-row:hover { background: rgba(23, 17, 31, .08); }
-  .deck-pick:hover { color: #4A2F63; }
   .round-ghost:hover { background: rgba(23, 17, 31, .08); }
   .round-solid:hover { background: #2E2340; }
-  .link-btn:hover { color: #4A2F63; }
+  .link-btn:hover { color: #7A5A16; }
   .sheet-x:hover, .pill:hover, .btn-ghost:hover, .stage:hover { background: rgba(23, 17, 31, .08); }
   .btn-solid:hover { background: #2E2340; }
 }
