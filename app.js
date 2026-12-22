@@ -32,7 +32,6 @@
       keptEmpty: 'Nothing kept yet. Keep a question and it will wait for you here.',
       putBack: 'Put back', undo: 'Undo', removeCard: 'Remove',
       tagline: 'A deck of ' + CARDS.length + ' critique questions for designers and product teams.',
-      brandSub: 'Critique cards for design',
       filterWord: 'Filter',
       hint: 'About Syna', filterLabel: 'Filter the deck',
       authorLabel: 'From the maker', linksLabel: 'More from me',
@@ -75,7 +74,6 @@
       keptEmpty: 'Inget behållet än. Behåll en fråga så väntar den här.',
       putBack: 'Lägg tillbaka', undo: 'Ångra', removeCard: 'Ta bort',
       tagline: 'En kortlek med ' + CARDS.length + ' kritikfrågor för designers och produktteam.',
-      brandSub: 'Reflektionskort för design',
       filterWord: 'Filter',
       hint: 'Om Syna', filterLabel: 'Filtrera kortleken',
       authorLabel: 'Från skaparen', linksLabel: 'Mer från mig',
@@ -322,10 +320,44 @@
     }
   }
 
+  // ---------- logo: the two eyes blink on load, on hover and when a card is drawn ----------
+  var CARD_D = 'M84 36h88a22 22 0 0 1 22 22v140a22 22 0 0 1-22 22H84a22 22 0 0 1-22-22V58a22 22 0 0 1 22-22Z';
+  var eyeLens = document.querySelectorAll('.eye-lens');
+  var eyePupil = document.querySelectorAll('.eye-pupil');
+  var blinking = false;
+  function setEyes(open) {
+    // the lens is two arcs over a 92 wide chord; a flatter arc is a more closed eye
+    var hgt = 21.5 * open;
+    var r = ((2116 + hgt * hgt) / (2 * hgt)).toFixed(1);
+    var d = CARD_D + 'M82 128a' + r + ' ' + r + ' 0 0 1 92 0a' + r + ' ' + r + ' 0 0 1-92 0Z';
+    for (var i = 0; i < eyeLens.length; i++) eyeLens[i].setAttribute('d', d);
+    for (var j = 0; j < eyePupil.length; j++) eyePupil[j].setAttribute('ry', (17 * open).toFixed(1));
+  }
+  function blink(times) {
+    if (blinking || reduce.matches || !eyeLens.length) return;
+    blinking = true;
+    var start = null, each = 190, gap = 90, total = times * each + (times - 1) * gap;
+    function step(now) {
+      if (start === null) start = now;
+      var t = now - start;
+      if (t >= total) { setEyes(1); blinking = false; return; }
+      var local = t % (each + gap);
+      setEyes(local < each ? 1 - 0.9 * Math.sin(Math.PI * local / each) : 1);
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var brandH = document.querySelector('.top h1');
+  if (brandH && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    brandH.addEventListener('pointerenter', function () { blink(1); });
+  }
+  setTimeout(function () { blink(2); }, 900);
+
   // ---------- drawing ----------
   function draw() {
     if (state.busy || state.open) return;
     pickNext(); renderCard();
+    blink(1);
     state.open = true;
     renderOpen();
   }

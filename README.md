@@ -2,7 +2,7 @@
 
 Critique cards. Formerly Critique Cards. *Syna* is Swedish for inspecting something closely, and for calling a hand in poker.
 
-96 questions to ask before you accept a design. Yours, a teammate's or an AI's.
+104 questions to ask before you accept a design. Yours, a teammate's or an AI's.
 
 A small, free web app: a deck of open questions for design critique. Draw a card, read it aloud, let the author answer. Keep the questions that opened something up and take them with you as notes, or as a prompt for your AI assistant.
 
@@ -32,7 +32,7 @@ Under the deck you can narrow it to the stage the work is in. The interface and 
 
 ## The deck
 
-12 suits, 8 questions each. The full list is in [docs/questions.md](docs/questions.md), in Swedish in [docs/questions.sv.md](docs/questions.sv.md). The data lives in `cards.js`.
+13 suits, 8 questions each. The full list is in [docs/questions.md](docs/questions.md), in Swedish in [docs/questions.sv.md](docs/questions.sv.md). The data lives in `cards.js`.
 
 ## Run it locally
 

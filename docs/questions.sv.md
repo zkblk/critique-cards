@@ -1,159 +1,172 @@
-# Critique Cards: kortleken
+# Syna: kortleken
 
-96 frågor i 12 färger. Genererad från `cards.js`.
+104 frågor i 13 färger. Genererad från `cards.js`.
 
 ## I. Syfte
 
 Passar bäst: Rama in, Utforska
 
-1. Hur ser framgång ut om ett år? Hur skulle du märka det?
-2. Om designen bara fick göra en sak bra, vad skulle det vara?
-3. Vad har du medvetet valt att inte lösa?
-4. Vems problem är det egentligen: användarnas, verksamhetens eller vårt?
-5. Vad skulle gå förlorat om den här designen aldrig släpptes?
-6. Vilken är den minsta versionen som fortfarande vore värd att göra?
-7. Vilket mål vinner när två av dina mål drar åt olika håll?
-8. Vad skulle behöva vara sant för att det här ska vara fel sak att bygga?
+1. Hur vet vi om tre månader att det här fungerade?
+2. Om det här bara fick göra en sak bra, vilken?
+3. Vad valde du att inte lösa den här gången?
+4. Vem bad om det här: användarna, verksamheten eller vi själva?
+5. Vad händer om vi inte bygger det här alls?
+6. Vilken är den minsta versionen vi kan släppa som ändå hjälper någon?
+7. När två mål krockar här, vilket vinner?
+8. Vilket problem löser det här, i en mening?
 
 ## II. Människor
 
 Passar bäst: Rama in, Utforska
 
-9. Vem är designen inte till för? Vad händer när de dyker upp ändå?
-10. Vad gör användaren precis innan de kommer hit och precis efter att de har gått?
-11. Hur skiljer sig upplevelsen första gången från den hundrade?
-12. Vilket sinnestillstånd är användaren i när de möter designen? Stressad, orolig, nyfiken, uttråkad?
-13. Vilka andra påverkas av designen utan att någonsin använda den?
-14. Vilken verklig person hade du i tankarna när du gjorde det här? Vad skulle den personen säga?
-15. Vad kan användaren redan, och vad antar du att de kan?
-16. Vad konkurrerar om användarens uppmärksamhet i stunden de använder det här?
+1. Vem är det här inte till för? Vad händer när de använder det ändå?
+2. Vad gjorde användaren precis före den här skärmen, och vart går de sedan?
+3. Hur skiljer sig det första besöket från det hundrade?
+4. Har användaren bråttom, är orolig eller lugn här? Hur tar designen hand om det?
+5. Vem påverkas av det här utan att själv använda det?
+6. Vilken verklig person tänkte du på? Vad skulle den personen säga om det här?
+7. Vad utgår du från att användaren redan kan?
+8. Var är användaren när de använder det här: vid skrivbordet, på mobilen, i ett möte?
 
 ## III. Belägg
 
 Passar bäst: Rama in, Förfina, Leverera
 
-17. Hur vet du att det här är ett verkligt problem? Vad har du själv sett eller hört?
-18. Vilka beslut vilar på belägg och vilka på en känsla?
-19. Vilket är det mest riskabla antagandet i designen? Hur kan du testa det billigt?
-20. Vilket resultat skulle få dig att ändra dig?
-21. Vad gjorde eller sa användare som förvånade dig?
-22. Var pekar det folk säger och det folk gör åt olika håll?
-23. Hur ska du mäta om designen fungerar? Vilken siffra kan lura dig?
-24. Vad önskar du att du visste innan du går vidare?
+1. Hur vet du att problemet finns på riktigt? Vad har du själv sett?
+2. Vilka beslut här bygger på data, och vilka är gissningar?
+3. Vilken är den största gissningen i designen? Hur kan vi testa den den här veckan?
+4. Vilket resultat skulle få dig att ändra det här?
+5. Vad förvånade dig när du såg folk använda det?
+6. Var säger folk en sak och gör en annan?
+7. Vilken siffra visar att det här fungerar? När tittar vi på den?
+8. Vem har provat det här hittills, förutom teamet?
 
 ## IV. Omvärld
 
 Passar bäst: Utforska
 
-25. Vilka konventioner följer du, och vilka bryter du med flit?
-26. Vad kan du lära av ett helt annat område som har samma problem?
-27. Om en konkurrent kopierade det här i morgon, vad skulle fortfarande vara ditt?
-28. Vad måste användarna ge upp eller lära om för att byta till den här designen?
-29. Varför har ingen redan löst det här? Vad vet du som de inte visste?
-30. Hur ser designen ut om fem år? Vilka delar åldras först?
-31. Var följer designen en trend snarare än ett behov?
-32. Vad ber designen folk göra som de redan gör någon annanstans? Hur gör de det där?
+1. Vilka välkända mönster följer du här, och vilka bryter du mot med flit?
+2. Hur löser användarna det här i dag, utan oss?
+3. Om en konkurrent kopierade det här i morgon, vad vore fortfarande vårt?
+4. Vad måste användaren ge upp eller lära om för att byta till det här?
+5. Vem har redan löst det här bra? Vad tog du med dig därifrån?
+6. Vilken del av det här ser gammal ut först?
+7. Vad finns här för att det är en trend, inte för att användarna behöver det?
+8. Var gör användarna redan det här i en annan app? Fungerar vår på samma sätt?
 
 ## V. Tydlighet
 
 Passar bäst: Utforska, Förfina
 
-33. Vad är det första folk lägger märke till? Är det det du vill att de ska se?
-34. Kan man på några sekunder se var man är, vad man kan göra här och hur man kommer igång?
-35. Vad skulle en nykomling missförstå? Vad skulle de gissa fel på?
-36. Hur skulle du förklara designen i en mening, utan att visa den?
-37. Vad säger orden i designen om vem den är till för? Var ändras tonen?
-38. Vad har du gjort lika viktigt som inte är lika viktigt?
-39. Vad måste användaren minnas, räkna ut eller slå upp som designen kunde bära åt dem?
-40. Var beter sig designen annorlunda än resten av systemet den hör till? Är det med flit?
+1. Vad ser folk först? Är det det viktigaste?
+2. Kan en ny användare se på fem sekunder vad skärmen är till för?
+3. Vad kommer en ny användare att missförstå här?
+4. Kan du förklara det här i en mening utan att visa det?
+5. Vilka ord här skulle användaren aldrig säga själv?
+6. Vad ser lika viktigt ut här, men är inte det?
+7. Vad måste användaren minnas eller slå upp som skärmen kunde visa?
+8. Var fungerar det här annorlunda än resten av produkten? Är det med flit?
 
 ## VI. Beteende
 
 Passar bäst: Förfina, Leverera
 
-41. Hur vet användaren att det de gjorde fungerade?
-42. Hur ser designen ut med ingenting i, och med alldeles för mycket i?
-43. Vad händer medan användaren väntar? Vad tror de händer?
-44. Vilka misstag kan användare göra, och hur lätt kan de ångra dem?
-45. Vilka misstag kunde designen göra omöjliga i stället för att förklara dem efteråt?
-46. Vilket steg kunde tas bort utan att användaren saknar det?
-47. Var avbryter designen användaren? Är varje avbrott värt det?
-48. Vad gör designen när användaren inte gör någonting?
+1. Hur vet användaren att det fungerade?
+2. Hur ser det här ut utan data, och med tusen rader?
+3. Vad ser användaren medan det laddar?
+4. Vilka misstag kan användaren göra här? Går de att ångra?
+5. Vilket fel kan vi förhindra i stället för att visa ett felmeddelande?
+6. Vilket steg kan vi ta bort utan att någon saknar det?
+7. Var avbryter vi användaren? Är det värt det varje gång?
+8. Vad händer när något går fel: inget nät, ingen behörighet, en timeout?
 
 ## VII. Känsla
 
 Passar bäst: Utforska, Förfina
 
-49. Hur ska folk känna sig när de är klara? Vad minns de i morgon?
-50. Om designen vore en person, hur skulle den tala och bete sig? Var faller den ur rollen?
-51. Var ber designen om tillit? Vad har den gjort för att förtjäna den?
-52. Vilket ögonblick i upplevelsen är det bästa? Vilket är det sämsta?
-53. Vad skulle få någon att berätta om det här för en vän?
-54. Var får designen folk att känna sig smarta, och var får den dem att känna sig dumma?
-55. Vad finns här för att det är vackert, och vad för att det är användbart? Hjälper de varandra?
-56. Hur låter designen när den måste säga nej?
+1. Hur ska användaren känna sig när de är klara?
+2. Låter det här som vår produkt? Var tappar vi tonen?
+3. Var ber vi användaren lita på oss? Varför skulle de göra det?
+4. Vilket är det bästa ögonblicket i flödet, och vilket är det sämsta?
+5. Vad här skulle en användare visa för en kollega?
+6. Var kan användaren känna sig dum?
+7. Vad finns här bara för att det ser bra ut?
+8. Hur säger vi nej till användaren? Läs felmeddelandet högt.
 
 ## VIII. Tid
 
 Passar bäst: Förfina, Leverera
 
-57. Hur håller designen på ett annat språk, i ett annat skriftsystem eller i en annan kultur?
-58. Vad händer när användaren blir avbruten halvvägs och kommer tillbaka en vecka senare?
-59. Hur förändras designen när användarna blir experter?
-60. Vad är designen beroende av som du inte styr över?
-61. Vem tar hand om designen när du har gått vidare? Vad behöver de veta?
-62. Vad blir svårast att bygga? Vad skulle du stryka först om tiden tog slut?
-63. Vad händer när en användare vill lämna, säga upp sig eller ta med sig sin data?
-64. Vilket ovanligt fall gör mest ont när det väl inträffar?
+1. Fungerar det här på tyska, på arabiska eller med dubbelt så lång text?
+2. Vad händer när användaren lämnar halvvägs och kommer tillbaka en vecka senare?
+3. Vad behöver den som använder det varje dag som en ny användare inte behöver?
+4. Vad är det här beroende av som vi inte styr över?
+5. Vem förvaltar det här efter lansering? Vad behöver de veta?
+6. Vad stryker vi först om tiden tar slut?
+7. Hur säger användaren upp sig, tar bort sitt konto eller exporterar sin data?
+8. Vilket ovanligt fall gör mest ont när det väl händer?
 
 ## IX. Ansvar
 
 Passar bäst: Förfina, Leverera
 
-65. Hur kan designen missbrukas? Vem kan ta skada?
-66. Hjälper designen användarna att göra det de vill, eller det vi vill att de ska göra? Var går de isär?
-67. Vad vet designen om sina användare? Skulle de vara bekväma med att se allt?
-68. Vad händer om folk använder det här mycket mer än du tänkt?
-69. Vilka val har designen redan gjort åt användaren? Kan de se och ändra dem?
-70. Vad går att göra med en hand, utan ljud, utan färg eller utan pekdon?
-71. Vem vinner och vem förlorar om designen lyckas?
-72. Vad skulle du tycka var obekvämt att förklara för en användare öga mot öga?
+1. Hur kan någon missbruka det här? Vem kan ta skada?
+2. Hjälper det här användaren att göra det de vill, eller det vi vill?
+3. Vilken data samlar vi in här? Skulle användaren vara okej med att se allt?
+4. Är något här svårare att stänga av än att slå på?
+5. Vilka val är redan gjorda åt användaren? Kan de se och ändra dem?
+6. Fungerar det här med bara tangentbord, med skärmläsare, utan färg?
+7. Vem vinner och vem förlorar om det här lyckas?
+8. Vad här vore jobbigt att förklara för en användare öga mot öga?
 
 ## X. Reflektion
 
 Passar bäst: Rama in, Utforska, Förfina, Leverera
 
-73. Vilket beslut tog längst tid att fatta? Vad gav du upp?
-74. Vilken feedback hoppas du slippa få i dag?
-75. Vad trodde du i början som du inte längre tror?
-76. Vilken del gjorde du först, och hur har den format allt annat?
-77. Vad finns här för att det var lätt att göra, inte för att det är rätt?
-78. Om du hade en vecka till, vart skulle den gå? Om du hade en dag mindre, vad skulle ryka?
-79. Vad skulle du försvara om alla i rummet tyckte annorlunda?
-80. Vilken del behåller du mest för att du själv gillar den?
+1. Vilket beslut var svårast? Vad gav du upp?
+2. Vilken feedback hoppas du slippa i dag?
+3. Vad trodde du i början som visade sig vara fel?
+4. Vilka andra versioner provade du? Varför vann den här?
+5. Vad finns här för att det var lätt att göra?
+6. Med en vecka till, vad skulle du fixa?
+7. Vad skulle du försvara även om hela rummet tyckte annorlunda?
+8. Vilken del behåller du mest för att du själv gillar den?
 
 ## XI. AI
 
 Passar bäst: Förfina, Leverera
 
-81. Var låter produkten en modell bestämma åt användaren? Hur kan de se det och ångra det?
-82. Vad händer när modellen har fel men låter säker? Vem märker det först?
-83. Hur vet användaren vad systemet kan och inte kan?
-84. Vad gör designen när AI:n är långsam, otillgänglig eller avstängd?
-85. Vad ser användaren när modellen är osäker?
-86. När användaren rättar AI:n, vad händer nästa gång?
-87. Vilken uppgift här behövde inte AI alls?
-88. Vem bär ansvaret när någon agerar på modellens svar?
+1. Var bestämmer AI åt användaren? Kan de se det och ångra det?
+2. Vad händer när AI:n har fel men låter säker?
+3. Hur vet användaren vad AI:n kan och inte kan?
+4. Vad ser användaren när AI:n är långsam eller nere?
+5. Hur ser användaren att ett svar är osäkert?
+6. När användaren rättar AI:n, minns den det nästa gång?
+7. Vilken del här fungerar lika bra utan AI?
+8. Vem ansvarar när någon agerar på ett felaktigt AI-svar?
 
 ## XII. Vibe
 
 Passar bäst: Utforska, Förfina
 
-89. Vilka delar har en modell tagit fram, och vilka av dem har du ifrågasatt?
-90. Vad gav AI:n dig först? Vad ändrade du, och varför?
-91. Vad skulle en modell aldrig ha föreslagit här? Finns den delen med i designen?
-92. Hur skiljer sig det här från vad vem som helst får av samma prompt?
-93. Vilken del skulle du inte kunna förklara om verktyget försvann?
-94. Vad godtog du för att det såg färdigt ut?
-95. Var ser det här ut som alla andra genererade gränssnitt? Vad skulle göra det till ditt?
-96. Vad bestämde du innan du promptade, och vad bestämde prompten åt dig?
+1. Vilka delar har AI gjort? Vilka av dem har du kontrollerat?
+2. Vad gav AI:n dig först? Vad ändrade du, och varför?
+3. Vad här skulle AI:n aldrig ha föreslagit?
+4. Hur skiljer sig det här från det vem som helst får med samma prompt?
+5. Vilken del kan du inte förklara utan verktyget?
+6. Vad godtog du för att det såg färdigt ut?
+7. Var ser det här ut som alla andra AI-gjorda gränssnitt?
+8. Vad bestämde du innan du promptade?
+
+## XIII. Bygge
+
+Passar bäst: Förfina, Leverera
+
+1. Har en utvecklare sett det här? Vad sa de?
+2. Vilka komponenter finns redan, och vilka är nya?
+3. Varifrån kommer datan på skärmen? Finns den alltid?
+4. Vilka tillstånd saknas: tomt, laddar, fel, ingen behörighet?
+5. Hur ser det här ut på en liten mobil och på en bred skärm?
+6. Vilken del är dyr att bygga? Finns det ett billigare sätt att nå samma resultat?
+7. Vad kan vi släppa först, och vad kan vänta?
+8. Hur ser vi i produktion att något är trasigt?

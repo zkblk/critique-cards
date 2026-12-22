@@ -1,159 +1,172 @@
-# Critique Cards: the deck
+# Syna: the deck
 
-96 questions in 12 suits. Generated from `cards.js`.
+104 questions in 13 suits. Generated from `cards.js`.
 
 ## I. Purpose
 
 Best at: Framing, Exploring
 
-1. What would success look like a year from now? How would you notice it?
-2. If the design could only do one thing well, what should it be?
-3. What have you deliberately decided not to solve?
-4. Whose problem is this really: the users', the business's or ours?
-5. What would be lost if this design never shipped?
-6. What is the smallest version of this that would still be worth making?
-7. Which goal wins when two of your goals pull in different directions?
-8. What would have to be true for this to be the wrong thing to build?
+1. How will we know in three months that this worked?
+2. If this could only do one thing well, what would it be?
+3. What did you decide not to solve this time?
+4. Who asked for this: users, the business or us?
+5. What happens if we do not build this at all?
+6. What is the smallest version we could ship that still helps someone?
+7. When two goals clash here, which one wins?
+8. What problem does this solve, in one sentence?
 
 ## II. People
 
 Best at: Framing, Exploring
 
-9. Who is this design not for? What happens when they show up anyway?
-10. What is the user doing just before they arrive and just after they leave?
-11. How does the experience differ for someone using it for the first time and for the hundredth time?
-12. What state of mind is the user in when they meet this design? Rushed, anxious, curious, bored?
-13. Who else is affected by this design without ever using it?
-14. Which real person did you have in mind while designing this? What would they say?
-15. What does the user already know, and what are you assuming they know?
-16. What competes for the user's attention at the moment they use this?
+1. Who is this not for? What happens when they use it anyway?
+2. What was the user doing right before this screen, and where do they go next?
+3. How is the first visit different from the hundredth?
+4. Is the user in a hurry, worried or relaxed here? How does the design handle that?
+5. Who is affected by this without ever using it?
+6. Which real person did you have in mind? What would they say about this?
+7. What do you assume the user already knows?
+8. Where is the user when they use this: at a desk, on a phone, in a meeting?
 
 ## III. Evidence
 
 Best at: Framing, Refining, Shipping
 
-17. How do you know this is a real problem? What have you seen or heard yourself?
-18. Which decisions here rest on evidence and which on a hunch?
-19. What is the riskiest assumption in this design? How could you test it cheaply?
-20. What result would make you change your mind?
-21. What did users do or say that surprised you?
-22. Where do what people say and what people do point in different directions?
-23. How will you measure whether this design works? Which number could mislead you?
-24. What do you wish you knew before going any further?
+1. How do you know this is a real problem? What have you seen yourself?
+2. Which decisions here come from data, and which are guesses?
+3. What is the biggest guess in this design? How could we test it this week?
+4. What result would make you change this?
+5. What surprised you when you watched people use it?
+6. Where do people say one thing and do another?
+7. Which number tells us this works? When do we look at it?
+8. Who has tried this so far, apart from the team?
 
 ## IV. Landscape
 
 Best at: Exploring
 
-25. Which conventions are you following, and which are you breaking on purpose?
-26. What can you learn from a completely different field that faces the same problem?
-27. If a competitor copied this tomorrow, what would still be yours?
-28. What would users have to give up or unlearn to switch to this design?
-29. Why has nobody solved this already? What do you know that they did not?
-30. How will this design look in five years? Which parts will age first?
-31. Where is the design following a trend rather than a need?
-32. What does this design ask people to do that they already do somewhere else? How do they do it there?
+1. Which familiar patterns do you follow here, and which do you break on purpose?
+2. How do users solve this today, without us?
+3. If a competitor copied this tomorrow, what would still be ours?
+4. What does the user have to give up or relearn to switch to this?
+5. Who has already solved this well? What did you take from them?
+6. Which part of this will look dated first?
+7. What is here because it is a trend, not because users need it?
+8. Where do users already do this in another app? Does ours work the same way?
 
 ## V. Clarity
 
 Best at: Exploring, Refining
 
-33. What is the first thing people notice? Is it the thing you want them to notice?
-34. Can someone tell where they are, what they can do here and how to get started within a few seconds?
-35. What would a newcomer misunderstand? What would they guess wrong?
-36. How would you explain this design in one sentence, without showing it?
-37. What do the words in the design say about who it is for? Where does the tone change?
-38. What have you made equally important that is not equally important?
-39. What does the user have to remember, work out or look up that the design could carry for them?
-40. Where does this design behave differently from the rest of the system it belongs to? Is that on purpose?
+1. What do people see first? Is that the most important thing?
+2. Can a new user tell in five seconds what this screen is for?
+3. What will a new user misunderstand here?
+4. Can you explain this in one sentence without showing it?
+5. Which words here would the user never say themselves?
+6. What looks equally important here, but is not?
+7. What does the user have to remember or look up that the screen could show?
+8. Where does this work differently from the rest of the product? Is that on purpose?
 
 ## VI. Behaviour
 
 Best at: Refining, Shipping
 
-41. How does the user know that their action worked?
-42. What does the design look like with nothing in it, and with far too much in it?
-43. What happens while the user is waiting? What do they believe is happening?
-44. Which mistakes can users make, and how easily can they undo them?
-45. Which mistakes could the design make impossible rather than explain afterwards?
-46. Which step could be removed without the user missing it?
-47. Where does the design interrupt the user? Is each interruption worth it?
-48. What does the design do when the user does nothing?
+1. How does the user know that it worked?
+2. What does this look like with no data, and with a thousand rows?
+3. What does the user see while it loads?
+4. What mistakes can the user make here? Can they undo them?
+5. Which error could we prevent instead of showing an error message?
+6. Which step could we remove without anyone missing it?
+7. Where do we interrupt the user? Is it worth it every time?
+8. What happens when something fails: no network, no access, a timeout?
 
 ## VII. Emotion
 
 Best at: Exploring, Refining
 
-49. How should people feel when they are finished? What will they remember tomorrow?
-50. If this design were a person, how would it speak and behave? Where does it step out of character?
-51. Where does the design ask for trust? What has it done to earn it?
-52. Which moment in the experience is the best one? Which is the worst?
-53. What would make someone tell a friend about this?
-54. Where does the design make people feel clever, and where does it make them feel stupid?
-55. What is here because it is beautiful, and what is here because it is useful? Do the two help each other?
-56. What does the design sound like when it has to say no?
+1. How should the user feel when they are done?
+2. Does this sound like our product? Where does the tone slip?
+3. Where do we ask the user to trust us? Why would they?
+4. Which is the best moment in this flow, and which is the worst?
+5. What here would a user show to a colleague?
+6. Where could the user feel stupid?
+7. What is here only because it looks good?
+8. How do we say no to the user? Read the error message out loud.
 
 ## VIII. Time
 
 Best at: Refining, Shipping
 
-57. How does the design hold up in another language, script or culture?
-58. What happens when the user is interrupted halfway and comes back a week later?
-59. How will the design change as users become experts?
-60. What does the design depend on that you do not control?
-61. Who will look after this design when you have moved on? What do they need to know?
-62. What will be hardest to build? What would you cut first if time ran out?
-63. What happens when a user wants to leave, cancel or take their data with them?
-64. Which rare case will hurt the most when it finally happens?
+1. Does this still work in German, in Arabic, or with text twice as long?
+2. What happens when the user leaves halfway and comes back a week later?
+3. What does a daily user need that a new user does not?
+4. What does this depend on that we do not control?
+5. Who maintains this after launch? What do they need to know?
+6. What do we cut first if time runs out?
+7. How does the user cancel, delete their account or export their data?
+8. Which rare case will hurt the most when it happens?
 
 ## IX. Responsibility
 
 Best at: Refining, Shipping
 
-65. How could this design be misused? Who could be harmed?
-66. Does the design help users do what they want, or what we want them to do? Where do the two diverge?
-67. What does the design know about its users? Would they be comfortable seeing all of it?
-68. What happens if people use this far more than you intended?
-69. Which choices has the design already made for the user? Can they see and change them?
-70. What can be done with one hand, without sound, without colour or without a pointer?
-71. Who gains and who loses if this design succeeds?
-72. What would you be uncomfortable explaining to a user face to face?
+1. How could someone misuse this? Who could get hurt?
+2. Does this help the user do what they want, or what we want?
+3. What data do we collect here? Would the user be fine seeing all of it?
+4. Is anything here harder to turn off than to turn on?
+5. Which choices are already made for the user? Can they see and change them?
+6. Does this work with only a keyboard, with a screen reader, without colour?
+7. Who gains and who loses if this works?
+8. What here would be awkward to explain to a user face to face?
 
 ## X. Reflection
 
 Best at: Framing, Exploring, Refining, Shipping
 
-73. Which decision took the longest to make? What did you trade away?
-74. What feedback are you hoping not to get today?
-75. What did you believe at the start that you no longer believe?
-76. Which part did you design first, and how has that shaped everything else?
-77. What is here because it was easy to make, not because it is right?
-78. If you had one more week, where would it go? If you had one day less, what would go?
-79. What would you defend if everyone in the room disagreed?
-80. Which piece of this are you keeping mainly because you like it?
+1. Which decision was the hardest? What did you give up?
+2. What feedback do you hope not to get today?
+3. What did you believe at the start that turned out to be wrong?
+4. Which other versions did you try? Why did this one win?
+5. What is here because it was easy to make?
+6. With one more week, what would you fix?
+7. What would you defend even if the whole room disagreed?
+8. Which part are you keeping mainly because you like it?
 
 ## XI. AI
 
 Best at: Refining, Shipping
 
-81. Where does the product let a model decide for the user? How can they see it and undo it?
-82. What happens when the model is confidently wrong? Who notices first?
-83. How does the user know what the system can and cannot do?
-84. What does the design do when the AI is slow, unavailable or switched off?
-85. What does the user see when the model is unsure?
-86. When the user corrects the AI, what happens next time?
-87. Which task here did not need AI at all?
-88. Who is responsible when someone acts on the model's answer?
+1. Where does AI decide for the user? Can they see it and undo it?
+2. What happens when the AI is wrong but sounds sure?
+3. How does the user know what the AI can and cannot do?
+4. What does the user see when the AI is slow or down?
+5. How does the user see that an answer is uncertain?
+6. When the user corrects the AI, does it remember next time?
+7. Which part here works just as well without AI?
+8. Who is responsible when someone acts on a wrong AI answer?
 
 ## XII. Vibe
 
 Best at: Exploring, Refining
 
-89. Which parts of this did a model produce, and which of them have you questioned?
-90. What did the AI give you first? What did you change, and why?
-91. What would a model never have suggested here? Is that part in the design?
-92. How does this differ from what anyone would get from the same prompt?
-93. Which part of this could you not explain if the tool disappeared?
-94. What did you accept because it looked finished?
-95. Where does this look like every other generated interface? What would make it yours?
-96. What did you decide before you prompted, and what did the prompt decide for you?
+1. Which parts did AI make? Which of them have you checked?
+2. What did the AI give you first? What did you change, and why?
+3. What here would the AI never have suggested?
+4. How is this different from what anyone gets with the same prompt?
+5. Which part could you not explain without the tool?
+6. What did you accept because it looked finished?
+7. Where does this look like every other AI-made interface?
+8. What did you decide before you prompted?
+
+## XIII. Build
+
+Best at: Refining, Shipping
+
+1. Has a developer seen this? What did they say?
+2. Which components already exist, and which are new?
+3. Where does the data on this screen come from? Is it always there?
+4. Which states are missing: empty, loading, error, no access?
+5. What does this look like on a small phone and on a wide screen?
+6. Which part is expensive to build? Is there a cheaper way to the same result?
+7. What can we ship first, and what can wait?
+8. How will we see in production that something is broken?
