@@ -38,7 +38,7 @@
       me2: 'I build small tools for design work when the ones I need do not exist. Syna is one of them.',
       linkPortfolio: 'Portfolio', linkSkisso: 'Point at UI, send it to your AI agent', linkLinkedin: 'Say hello', linkGithub: 'Source code, free to use',
       sponsor: 'Buy me a coffee',
-      copyQ: 'Copy question', copyQAI: 'Copy for AI',
+      copyQ: 'Copy question', copyQAI: 'Copy for AI', info: 'What does this question mean?',
       promptOne: 'You are a design critic. I will share a design with you. Ask me the question below. After my answer, point out what I have not thought through. Do not suggest solutions yet.',
       copyList: 'Copy list', copyPrompt: 'Copy for AI', clear: 'Clear', close: 'Close', copied: 'Copied',
       questions: 'questions', backSub: 'QUESTIONS',
@@ -80,7 +80,7 @@
       me2: 'Jag bygger små verktyg för designarbete när de jag behöver inte finns. Syna är ett av dem.',
       linkPortfolio: 'Portfolio', linkSkisso: 'Peka på UI, skicka det till din AI-agent', linkLinkedin: 'Säg hej', linkGithub: 'Källkod, fri att använda',
       sponsor: 'Bjud på en kaffe',
-      copyQ: 'Kopiera frågan', copyQAI: 'Kopiera för AI',
+      copyQ: 'Kopiera frågan', copyQAI: 'Kopiera för AI', info: 'Vad menas med frågan?',
       promptOne: 'Du är designkritiker. Jag delar en design med dig. Ställ frågan nedan. Peka efter mitt svar ut det jag inte har tänkt igenom. Föreslå inga lösningar än.',
       copyList: 'Kopiera lista', copyPrompt: 'Kopiera för AI', clear: 'Rensa', close: 'Stäng', copied: 'Kopierat',
       questions: 'frågor', backSub: 'FRÅGOR',
@@ -223,6 +223,7 @@
     $('qIconA').setAttribute('d', s.icon);
     $('qText').textContent = text;
     $('qText').classList.toggle('is-long', text.length > 84);
+    $('qHint').textContent = HINTS[state.current] ? HINTS[state.current][state.lang === 'sv' ? 1 : 0] : '';
     $('qPanel').style.background = panel(PALETTES[s.pal]);
     var keys = s.keys[state.lang];
     $('k1').textContent = keys[0]; $('k2').textContent = keys[1];
@@ -241,6 +242,7 @@
     if (state.open) table.classList.add('is-started');
     $('copyQ').disabled = !state.open;
     $('copyQAI').disabled = !state.open;
+    $('qInfo').disabled = !state.open;
     if (state.open && hadFocus) $('keep').focus();
     $('live').textContent = state.open ? SUITS[CARDS[state.current][0]].name[state.lang] + '. ' + q(state.current) : '';
   }
@@ -503,6 +505,18 @@
       btn._t = setTimeout(function () { btn.classList.remove('is-done'); }, 1600);
     }, function () { done(t('copyFail')); });
   }
+  // the "i" under the question: a plain explanation for people new to critique.
+  // It stays on for the following cards until it is turned off.
+  function setHint(on) {
+    $('qHint').hidden = !on;
+    $('qInfo').setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  $('qInfo').addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+  $('qInfo').addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (state.open) setHint($('qHint').hidden);
+  });
+
   ['copyQ', 'copyQAI'].forEach(function (id) {
     var btn = $(id);
     btn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
