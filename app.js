@@ -320,7 +320,7 @@
     }
   }
 
-  // ---------- logo: the two eyes blink on load, on hover and when a card is drawn ----------
+  // ---------- logo: one card, two eyes stacked; they blink on load, on hover and when a card is drawn ----------
   var CARD_D = 'M84 36h88a22 22 0 0 1 22 22v140a22 22 0 0 1-22 22H84a22 22 0 0 1-22-22V58a22 22 0 0 1 22-22Z';
   var eyeLens = document.querySelectorAll('.eye-lens');
   var eyePupil = document.querySelectorAll('.eye-pupil');
@@ -329,7 +329,8 @@
     // the lens is two arcs over a 92 wide chord; a flatter arc is a more closed eye
     var hgt = 21.5 * open;
     var r = ((2116 + hgt * hgt) / (2 * hgt)).toFixed(1);
-    var d = CARD_D + 'M82 128a' + r + ' ' + r + ' 0 0 1 92 0a' + r + ' ' + r + ' 0 0 1-92 0Z';
+    var arc = 'a' + r + ' ' + r + ' 0 0 1 92 0a' + r + ' ' + r + ' 0 0 1-92 0Z';
+    var d = CARD_D + 'M82 88' + arc + 'M82 168' + arc;
     for (var i = 0; i < eyeLens.length; i++) eyeLens[i].setAttribute('d', d);
     for (var j = 0; j < eyePupil.length; j++) eyePupil[j].setAttribute('ry', (17 * open).toFixed(1));
   }
