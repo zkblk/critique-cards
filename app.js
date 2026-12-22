@@ -29,6 +29,7 @@
       credit: 'Free and open source.',
       keptTitle: 'Kept questions',
       keptEmpty: 'Nothing kept yet. Keep a question and it will wait for you here.',
+      putBack: 'Put back', undo: 'Undo', removeCard: 'Remove',
       copyQ: 'Copy question', copyQAI: 'Copy for AI',
       promptOne: 'You are a design critic. I will share a design with you. Ask me the question below. After my answer, point out what I have not thought through. Do not suggest solutions yet.',
       copyList: 'Copy list', copyPrompt: 'Copy for AI', clear: 'Clear', close: 'Close', copied: 'Copied',
@@ -63,6 +64,7 @@
       credit: 'Gratis och öppen källkod.',
       keptTitle: 'Behållna frågor',
       keptEmpty: 'Inget behållet än. Behåll en fråga så väntar den här.',
+      putBack: 'Lägg tillbaka', undo: 'Ångra', removeCard: 'Ta bort',
       copyQ: 'Kopiera frågan', copyQAI: 'Kopiera för AI',
       promptOne: 'Du är designkritiker. Jag delar en design med dig. Ställ frågan nedan. Peka efter mitt svar ut det jag inte har tänkt igenom. Föreslå inga lösningar än.',
       copyList: 'Kopiera lista', copyPrompt: 'Kopiera för AI', clear: 'Rensa', close: 'Stäng', copied: 'Kopierat',
@@ -106,7 +108,7 @@
   })();
 
   // ---------- state ----------
-  var state = { lang: 'en', stage: 'all', open: false, current: -1, pool: [], kept: [], busy: false };
+  var state = { lang: 'en', stage: 'all', open: false, current: -1, pool: [], kept: [], passed: [], busy: false };
   var browserSv = (navigator.language || '').toLowerCase().indexOf('sv') === 0;
 
   try {
@@ -251,20 +253,25 @@
     $('openDeck').textContent = (st.id === 'all' ? st.note[state.lang] : st.label[state.lang]) + ': ' + countIn(st.id) + ' ' + t('questions');
   }
 
+  var X_ICON = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15"></path></svg>';
+  // The kept questions as a row of real cards. Each one can be taken out on its own.
   function renderKept() {
     $('keptCount').textContent = state.kept.length;
     var list = $('keptList');
     list.innerHTML = '';
-    state.kept.forEach(function (i) {
+    state.kept.forEach(function (i, n) {
       var li = document.createElement('li');
-      var a = document.createElement('span'); a.className = 'kept-suit'; a.textContent = SUITS[CARDS[i][0]].name[state.lang];
-      var b = document.createElement('span'); b.className = 'kept-q'; b.textContent = q(i);
-      li.appendChild(a); li.appendChild(b); list.appendChild(li);
+      li.className = 'spread-item';
+      li.style.setProperty('--i', Math.min(n, 8));
+      li.innerHTML = '<span class="spread-card">' + faceHTML(i) + '</span>' +
+        '<button type="button" class="spread-x" data-remove="' + i + '" aria-label="' + esc(t('removeCard') + ': ' + q(i)) + '">' + X_ICON + '</button>';
+      list.appendChild(li);
     });
     renderKeepPile();
     var has = state.kept.length > 0;
     $('keptMini').hidden = !has;
     $('keptEmpty').hidden = has;
+    list.hidden = !has;
     $('keptActions').hidden = !has;
     $('copyNote').textContent = '';
   }
@@ -310,7 +317,7 @@
     var isNew = kind === 'keep' && state.kept.indexOf(idx) < 0;
     if (reduce.matches) {
       if (isNew) { state.kept.push(idx); save(); renderKept(); }
-      else if (kind === 'pass' && pilesShown()) { addPileCard($('pilePass'), backHTML(), 'pcard-back', jitter(passSeed++)); $('slotPass').classList.add('has-cards'); }
+      else if (kind === 'pass' && pilesShown()) { state.passed.push(idx); addPileCard($('pilePass'), backHTML(), 'pcard-back', jitter(passSeed++)); $('slotPass').classList.add('has-cards'); }
       pickNext(); renderCard(); renderOpen(); return;
     }
     state.busy = true;
@@ -333,7 +340,7 @@
     }
     setTimeout(function () {
       if (isNew) { state.kept.push(idx); save(); renderKept(); }
-      else if (kind === 'pass' && piles) { addPileCard($('pilePass'), backHTML(), 'pcard-back', j); passSeed++; $('slotPass').classList.add('has-cards'); }
+      else if (kind === 'pass' && piles) { state.passed.push(idx); addPileCard($('pilePass'), backHTML(), 'pcard-back', j); passSeed++; $('slotPass').classList.add('has-cards'); }
       card.classList.remove('is-fly', 'is-deal');
       card.classList.add('is-snap');
       state.open = false; renderOpen();
@@ -471,16 +478,55 @@
     var d = $(id);
     if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
     d.scrollTop = 0;
+    if (id === 'kept') {
+      var sk = Math.max(0.6, Math.min(1.15, (window.innerHeight - 300) / 536, (window.innerWidth - 56) / 322));
+      d.style.setProperty('--sk', sk.toFixed(3));
+      $('keptList').scrollLeft = 0;
+    }
   }
   document.querySelectorAll('dialog').forEach(function (d) {
     d.addEventListener('click', function (e) {
-      if (e.target === d || (e.target.closest && e.target.closest('[data-close]'))) d.close();
+      if (e.target === d || e.target.classList.contains('spread-bg') || (e.target.closest && e.target.closest('[data-close]'))) d.close();
     });
   });
   $('openAbout').addEventListener('click', function () { openSheet('about'); });
   $('keptMini').addEventListener('click', function () { renderKept(); openSheet('kept'); });
   $('openDeck').addEventListener('click', function () { openSheet('deck'); });
-  $('slotKeep').addEventListener('click', function () { renderKept(); openSheet('kept'); });
+  $('openKept').addEventListener('click', function () { if (state.kept.length) { renderKept(); openSheet('kept'); } });
+
+  // Take one kept card out. The row closes itself when the last one goes.
+  $('keptList').addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-remove]');
+    if (!b) return;
+    var idx = Number(b.getAttribute('data-remove'));
+    var left = $('keptList').scrollLeft;
+    state.kept = state.kept.filter(function (i) { return i !== idx; });
+    save(); renderKept();
+    $('keptList').scrollLeft = left;
+    if (!state.kept.length) $('kept').close();
+  });
+  // A mouse wheel moves the row sideways.
+  $('keptList').addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { this.scrollLeft += e.deltaY; e.preventDefault(); }
+  }, { passive: false });
+
+  // Clearing the kept pile can be undone for a few seconds from the same button.
+  var undoKept = null, undoTimer = 0;
+  function clearAllKept(btn) {
+    if (undoKept) { state.kept = undoKept; undoKept = null; clearTimeout(undoTimer); save(); renderKept(); btn.textContent = t('clear'); $('slotKeep').classList.remove('is-undo'); return; }
+    if (!state.kept.length) return;
+    undoKept = state.kept.slice(); state.kept = []; save(); renderKept();
+    btn.textContent = t('undo'); $('slotKeep').classList.add('is-undo');
+    undoTimer = setTimeout(function () { undoKept = null; btn.textContent = t('clear'); $('slotKeep').classList.remove('is-undo'); }, 6000);
+  }
+  $('clearPile').addEventListener('click', function () { clearAllKept(this); });
+  // Skipped cards go back into the deck, shuffled in.
+  $('putBack').addEventListener('click', function () {
+    state.passed.forEach(function (i) { if (state.pool.indexOf(i) < 0 && i !== state.current) state.pool.splice(Math.floor(Math.random() * (state.pool.length + 1)), 0, i); });
+    state.passed = [];
+    $('pilePass').innerHTML = '';
+    $('slotPass').classList.remove('has-cards');
+  });
 
   function keptLines() {
     return state.kept.map(function (i, n) { return (n + 1) + '. ' + q(i); }).join('\n');
@@ -502,7 +548,7 @@
   }
   $('copyList').addEventListener('click', function () { copy(this, 'copyList', t('listHead') + '\n\n' + keptLines(), t('copiedList')); });
   $('copyPrompt').addEventListener('click', function () { copy(this, 'copyPrompt', t('prompt') + '\n\n' + keptLines(), t('copiedPrompt')); });
-  $('clearKept').addEventListener('click', function () { state.kept = []; save(); renderKept(); });
+  $('clearKept').addEventListener('click', function () { state.kept = []; save(); renderKept(); $('kept').close(); });
 
   // ---------- fit the card to the screen ----------
   function fit() {
