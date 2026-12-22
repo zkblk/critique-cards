@@ -64,7 +64,10 @@ a { color: var(--ink); font-weight: 600; }
 
 .top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .mark { flex: none; display: block; }
-.top h1 { display: flex; align-items: center; gap: 10px; margin: 0; line-height: 1; font-family: var(--serif); font-stretch: 87.5%; font-weight: 400; font-size: 24px; letter-spacing: -.01em; }
+.top h1 { display: flex; align-items: center; gap: 12px; margin: 0; line-height: 1; font-weight: 400; }
+.brand { display: flex; flex-direction: column; gap: 4px; }
+.brand-name { font-family: var(--serif); font-stretch: 87.5%; font-size: 32px; line-height: .95; letter-spacing: -.01em; }
+.brand-sub { font-family: var(--sans); font-size: 12px; font-weight: 500; line-height: 1.2; letter-spacing: .01em; white-space: nowrap; }
 .top-actions { display: flex; gap: 8px; }
 a.pill { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 .pill-round { width: 44px; padding: 0 !important; font-size: 16px !important; }
