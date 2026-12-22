@@ -149,7 +149,7 @@
   // ---------- rendering ----------
   function backHTML() {
     return '<span class="back"><span class="back-frame">' +
-      '<svg class="back-mark" aria-hidden="true" width="132" height="80" viewBox="76 86 104 84"><path fill="currentColor" fill-rule="evenodd" d="M82 128a60 60 0 0 1 92 0a60 60 0 0 1-92 0ZM128 111a17 17 0 1 0 0 34a17 17 0 0 0 0-34Z"/></svg>' +
+      '<span class="back-mark" aria-hidden="true"></span>' +
       '<span class="back-word">SYNA</span><span class="back-sub">' + CARDS.length + ' ' + t('backSub') + '</span></span></span>';
   }
   function renderBacks() {
@@ -499,33 +499,84 @@
     var b = e.target.closest && e.target.closest('[data-remove]');
     if (!b) return;
     var idx = Number(b.getAttribute('data-remove'));
-    var left = $('keptList').scrollLeft;
-    state.kept = state.kept.filter(function (i) { return i !== idx; });
-    save(); renderKept();
-    $('keptList').scrollLeft = left;
-    if (!state.kept.length) $('kept').close();
+    var item = b.closest('.spread-item');
+    var finish = function () {
+      var left = $('keptList').scrollLeft;
+      state.kept = state.kept.filter(function (i) { return i !== idx; });
+      save(); renderKept();
+      $('keptList').querySelectorAll('.spread-item').forEach(function (el) { el.style.transitionDelay = '0s'; });
+      $('keptList').scrollLeft = left;
+      if (!state.kept.length) $('kept').close();
+    };
+    // The card is picked up and tossed away before the row closes the gap.
+    if (reduce.matches || !item.animate) { finish(); return; }
+    b.disabled = true;
+    item.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-46px) rotate(5deg) scale(.96)', opacity: 0 }],
+      { duration: 240, easing: 'cubic-bezier(.4, 0, 1, 1)', fill: 'forwards' }).onfinish = finish;
   });
   // A mouse wheel moves the row sideways.
   $('keptList').addEventListener('wheel', function (e) {
     if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { this.scrollLeft += e.deltaY; e.preventDefault(); }
   }, { passive: false });
 
+  // Cards leave a pile the way a hand would move them: one by one, top card first, sliding under the deck.
+  function flyToDeck(pile, slot, deg, done) {
+    var cards = Array.prototype.slice.call(pile.children).reverse();
+    if (reduce.matches || !cards.length || !pilesShown() || !cards[0].animate) { done(); return; }
+    var s = slot.getBoundingClientRect(), h = scaler.getBoundingClientRect();
+    var DX = h.left + h.width / 2 - (s.left + s.width / 2), DY = h.top + h.height / 2 - (s.top + s.height / 2);
+    var th = deg * Math.PI / 180;
+    var lx = DX * Math.cos(th) + DY * Math.sin(th), ly = -DX * Math.sin(th) + DY * Math.cos(th);
+    var pk = parseFloat(getComputedStyle(slot).getPropertyValue('--pk')) || 1;
+    var left = cards.length;
+    cards.forEach(function (el, i) {
+      var from = getComputedStyle(el).transform;
+      var an = el.animate([
+        { transform: from, offset: 0 },
+        { transform: 'translate(' + (lx * 0.5) + 'px,' + (ly * 0.5 - 34) + 'px) scale(' + (pk * 1.04) + ') rotate(' + (-deg * 0.6) + 'deg)', offset: 0.5 },
+        { transform: 'translate(' + lx + 'px,' + ly + 'px) scale(' + pk + ') rotate(' + (-deg) + 'deg)', offset: 1 }
+      ], { duration: 460, delay: i * 85, easing: 'cubic-bezier(.6, 0, .2, 1)', fill: 'forwards' });
+      an.onfinish = function () { el.style.visibility = 'hidden'; if (--left === 0) done(); };
+    });
+  }
+  // The deck squares itself up after cards come back.
+  function riffle() {
+    if (reduce.matches) return;
+    document.querySelectorAll('.scaler > .pile, #card').forEach(function (el, i) {
+      if (!el.animate) return;
+      var d = i % 2 ? 1 : -1;
+      el.animate([{ translate: '0 0' }, { translate: (d * 20) + 'px -3px' }, { translate: (-d * 14) + 'px 2px' }, { translate: (d * 6) + 'px 0' }, { translate: '0 0' }],
+        { duration: 520, easing: 'cubic-bezier(.45, 0, .25, 1)' });
+    });
+  }
+
   // Clearing the kept pile can be undone for a few seconds from the same button.
   var undoKept = null, undoTimer = 0;
   function clearAllKept(btn) {
     if (undoKept) { state.kept = undoKept; undoKept = null; clearTimeout(undoTimer); save(); renderKept(); btn.textContent = t('clear'); $('slotKeep').classList.remove('is-undo'); return; }
-    if (!state.kept.length) return;
-    undoKept = state.kept.slice(); state.kept = []; save(); renderKept();
-    btn.textContent = t('undo'); $('slotKeep').classList.add('is-undo');
-    undoTimer = setTimeout(function () { undoKept = null; btn.textContent = t('clear'); $('slotKeep').classList.remove('is-undo'); }, 6000);
+    if (!state.kept.length || btn._busy) return;
+    btn._busy = true;
+    flyToDeck($('pileKeep'), $('slotKeep'), 12, function () {
+      btn._busy = false;
+      undoKept = state.kept.slice(); state.kept = []; save(); renderKept(); riffle();
+      btn.textContent = t('undo'); $('slotKeep').classList.add('is-undo');
+      undoTimer = setTimeout(function () { undoKept = null; btn.textContent = t('clear'); $('slotKeep').classList.remove('is-undo'); }, 6000);
+    });
   }
   $('clearPile').addEventListener('click', function () { clearAllKept(this); });
   // Skipped cards go back into the deck, shuffled in.
   $('putBack').addEventListener('click', function () {
-    state.passed.forEach(function (i) { if (state.pool.indexOf(i) < 0 && i !== state.current) state.pool.splice(Math.floor(Math.random() * (state.pool.length + 1)), 0, i); });
-    state.passed = [];
-    $('pilePass').innerHTML = '';
-    $('slotPass').classList.remove('has-cards');
+    var btn = this;
+    if (btn._busy) return;
+    btn._busy = true;
+    flyToDeck($('pilePass'), $('slotPass'), -12, function () {
+      btn._busy = false;
+      state.passed.forEach(function (i) { if (state.pool.indexOf(i) < 0 && i !== state.current) state.pool.splice(Math.floor(Math.random() * (state.pool.length + 1)), 0, i); });
+      state.passed = [];
+      $('pilePass').innerHTML = '';
+      $('slotPass').classList.remove('has-cards');
+      riffle();
+    });
   });
 
   function keptLines() {

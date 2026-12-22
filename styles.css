@@ -153,9 +153,17 @@ a { color: var(--ink); font-weight: 600; }
 /* card back */
 .back { position: absolute; inset: 0; display: block; border-radius: 26px; overflow: hidden; background: var(--panel); color: var(--cream-text); }
 .back::before { content: ''; position: absolute; inset: 0; background-image: var(--grain); mix-blend-mode: overlay; opacity: .55; }
-.back-frame { position: absolute; inset: 13px; border: 1.5px solid rgba(255, 248, 238, .9); border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
+.back-frame { position: absolute; inset: 13px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
 .back-word { font-family: var(--serif); font-stretch: 87.5%; font-size: 40px; letter-spacing: .16em; margin-right: -.16em; line-height: 1; }
 .back-sub { font-size: 11px; font-weight: 600; letter-spacing: .2em; }
+/* gold foil on the card back: frame, eye and lettering share one sheet of foil that catches the light */
+.back { --foil: linear-gradient(105deg, #8A6718 0%, #C9A24A 12%, #FFF3C4 24%, #DDB95E 36%, #9A7421 50%, #EBCF7E 62%, #FFF8DA 74%, #C79E40 86%, #8A6718 100%); }
+.back-frame::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; background: var(--foil); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.back-mark { display: block; width: 132px; height: 80px; background: var(--foil); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='76 86 104 84'%3E%3Cpath fill-rule='evenodd' d='M82 128a60 60 0 0 1 92 0a60 60 0 0 1-92 0ZM128 111a17 17 0 1 0 0 34a17 17 0 0 0 0-34Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='76 86 104 84'%3E%3Cpath fill-rule='evenodd' d='M82 128a60 60 0 0 1 92 0a60 60 0 0 1-92 0ZM128 111a17 17 0 1 0 0 34a17 17 0 0 0 0-34Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.back-word, .back-sub { background: var(--foil); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.back-frame::before, .back-mark, .back-word, .back-sub { background-size: 320% 100%; animation: foil 7s ease-in-out infinite alternate; }
+.card.is-hover .back-frame::before, .card.is-hover .back-mark, .card.is-hover .back-word, .card.is-hover .back-sub { animation: none; background-position: var(--gx, 30%) 0; }
+@keyframes foil { from { background-position: 0% 0; } to { background-position: 100% 0; } }
 
 /* card face */
 .q-card { position: absolute; inset: 0; display: block; padding: 13px; background: var(--cream); border-radius: 26px; color: var(--ink); text-align: left; }
