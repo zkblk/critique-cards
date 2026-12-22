@@ -3,6 +3,7 @@
   'use strict';
 
   var $ = function (id) { return document.getElementById(id); };
+  var SPONSOR_URL = '';
   var card = $('card');
   var scaler = $('scaler');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -16,7 +17,7 @@
       aboutTitle: 'Nobody asked why.',
       s1: 'A design gets shown. Someone says “looks good”. Someone wants the logo bigger. Twenty minutes later nothing has been questioned, and it ships.',
       nameNote: 'Syna is Swedish for inspecting something closely. In poker it means calling: show me your cards.',
-      qmark: '“', whyLabel: 'Why I made this', originLabel: 'Where the cards come from',
+      qmark: '“', whyLabel: 'Why this exists', originLabel: 'Where the cards come from',
       me1: 'I am Alexander, a designer in Gothenburg. I know that meeting.',
       o1: 'The idea is old. Critique by questions comes from the art school studio: you show the work, others ask. Card decks for creative work have been around since the 1970s.',
       o2: 'My starting point is a Swedish one: Design Critique Cards by David de Léon in Malmö, 2016. I have his deck. This is my version for the browser: ' + CARDS.length + ' newly written questions, some of them about AI and vibe design.',
@@ -30,6 +31,12 @@
       keptTitle: 'Kept questions',
       keptEmpty: 'Nothing kept yet. Keep a question and it will wait for you here.',
       putBack: 'Put back', undo: 'Undo', removeCard: 'Remove',
+      tagline: 'A deck of ' + CARDS.length + ' critique questions for designers and product teams.',
+      hint: 'About Syna', filterLabel: 'Filter the deck',
+      authorLabel: 'From the maker', linksLabel: 'More from me',
+      me2: 'I build small tools for design work when the ones I need do not exist. Syna is one of them.',
+      linkPortfolio: 'Portfolio', linkSkisso: 'Point at UI, send it to your AI agent', linkLinkedin: 'Say hello', linkGithub: 'Source code, free to use',
+      sponsor: 'Buy me a coffee',
       copyQ: 'Copy question', copyQAI: 'Copy for AI',
       promptOne: 'You are a design critic. I will share a design with you. Ask me the question below. After my answer, point out what I have not thought through. Do not suggest solutions yet.',
       copyList: 'Copy list', copyPrompt: 'Copy for AI', clear: 'Clear', close: 'Close', copied: 'Copied',
@@ -51,7 +58,7 @@
       aboutTitle: 'Ingen frågade varför.',
       s1: 'En design visas upp. Någon säger ”ser bra ut”. Någon vill ha större logga. Tjugo minuter senare har ingen ifrågasatt något, och den går live.',
       nameNote: 'Att syna är att granska noga. I poker betyder det att be motståndaren visa korten.',
-      qmark: '”', whyLabel: 'Varför jag gjorde den', originLabel: 'Var korten kommer ifrån',
+      qmark: '”', whyLabel: 'Varför den finns', originLabel: 'Var korten kommer ifrån',
       me1: 'Jag heter Alexander och är designer i Göteborg. Jag känner igen det där mötet.',
       o1: 'Idén är gammal. Kritik genom frågor kommer från konstskolornas ateljéer: du visar arbetet, andra frågar. Kortlekar för kreativt arbete har funnits sedan 1970-talet.',
       o2: 'Min utgångspunkt är svensk: Design Critique Cards av David de Léon i Malmö, 2016. Jag har hans kortlek. Det här är min version för webben: ' + CARDS.length + ' nyskrivna frågor, några av dem om AI och vibe-design.',
@@ -65,6 +72,12 @@
       keptTitle: 'Behållna frågor',
       keptEmpty: 'Inget behållet än. Behåll en fråga så väntar den här.',
       putBack: 'Lägg tillbaka', undo: 'Ångra', removeCard: 'Ta bort',
+      tagline: 'En kortlek med ' + CARDS.length + ' kritikfrågor för designers och produktteam.',
+      hint: 'Om Syna', filterLabel: 'Filtrera kortleken',
+      authorLabel: 'Från skaparen', linksLabel: 'Mer från mig',
+      me2: 'Jag bygger små verktyg för designarbete när de jag behöver inte finns. Syna är ett av dem.',
+      linkPortfolio: 'Portfolio', linkSkisso: 'Peka på UI, skicka det till din AI-agent', linkLinkedin: 'Säg hej', linkGithub: 'Källkod, fri att använda',
+      sponsor: 'Bjud på en kaffe',
       copyQ: 'Kopiera frågan', copyQAI: 'Kopiera för AI',
       promptOne: 'Du är designkritiker. Jag delar en design med dig. Ställ frågan nedan. Peka efter mitt svar ut det jag inte har tänkt igenom. Föreslå inga lösningar än.',
       copyList: 'Kopiera lista', copyPrompt: 'Kopiera för AI', clear: 'Rensa', close: 'Stäng', copied: 'Kopierat',
@@ -246,11 +259,15 @@
       var note = document.createElement('span'); note.className = 'deck-note';
       note.textContent = s.note[state.lang] + '. ' + countIn(s.id) + ' ' + t('questions') + '.';
       b.appendChild(name); b.appendChild(note);
-      b.addEventListener('click', function () { setStage(s.id); $('deck').close(); });
+      b.addEventListener('click', function () { setStage(s.id); setFilterOpen(false); });
       wrap.appendChild(b);
     });
     var st = STAGES.filter(function (s) { return s.id === state.stage; })[0];
-    $('openDeck').textContent = (st.id === 'all' ? st.note[state.lang] : st.label[state.lang]) + ': ' + countIn(st.id) + ' ' + t('questions');
+    var on = st.id !== 'all';
+    $('filter').classList.toggle('is-on', on);
+    $('filterName').hidden = !on;
+    $('filterName').textContent = on ? st.label[state.lang] + ' · ' + countIn(st.id) : '';
+    $('openFilter').setAttribute('aria-label', t('filterLabel') + (on ? ': ' + st.label[state.lang] : ''));
   }
 
   var X_ICON = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15"></path></svg>';
@@ -489,9 +506,15 @@
       if (e.target === d || e.target.classList.contains('spread-bg') || (e.target.closest && e.target.closest('[data-close]'))) d.close();
     });
   });
-  $('openAbout').addEventListener('click', function () { openSheet('about'); });
   $('keptMini').addEventListener('click', function () { renderKept(); openSheet('kept'); });
-  $('openDeck').addEventListener('click', function () { openSheet('deck'); });
+  // The stage filter is a small panel under its button, not a full sheet.
+  function setFilterOpen(on) {
+    $('filterPop').hidden = !on;
+    $('openFilter').setAttribute('aria-expanded', String(on));
+  }
+  $('openFilter').addEventListener('click', function (e) { e.stopPropagation(); setFilterOpen($('filterPop').hidden); });
+  document.addEventListener('click', function (e) { if (!$('filterPop').hidden && !$('filter').contains(e.target)) setFilterOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('filterPop').hidden) { setFilterOpen(false); $('openFilter').focus(); } });
   $('openKept').addEventListener('click', function () { if (state.kept.length) { renderKept(); openSheet('kept'); } });
 
   // Take one kept card out. The row closes itself when the last one goes.
@@ -607,15 +630,16 @@
     // on wide screens three equal cards share the table: skipped, deck, kept
     var w = wide ? (window.innerWidth * 0.8 - 2 * Math.min(150, Math.max(48, window.innerWidth * 0.07))) / 3 : Math.min(window.innerWidth, 520) - 56;
     var used = 0;
-    ['.top', '.actions', '.foot'].forEach(function (s) {
+    ['.top', '.filter', '.actions', '.hint'].forEach(function (s) {
       var el = document.querySelector(s);
       if (el) used += el.getBoundingClientRect().height;
     });
-    var h = window.innerHeight - used - (wide ? 170 : 130);
+    var h = window.innerHeight - used - (wide ? 120 : 110);
     var k = Math.max(0.72, Math.min(1.1, w / 322, h / 536));
     table.style.setProperty('--k', k.toFixed(3));
     table.style.setProperty('--pk', k.toFixed(3));
   }
+  if (SPONSOR_URL) { $('sponsor').href = SPONSOR_URL; $('sponsor').hidden = false; }
   window.addEventListener('resize', fit);
 
   renderLang();
